@@ -269,7 +269,6 @@
 }
 .review {
   display: grid;
-  gap: 10px;
   margin-top: 14px;
 }
 .draft {
@@ -355,16 +354,6 @@
   align-items: center;
   margin-top: 20px;
 }
-.discuss {
-  font-size: 13px;
-  color: var(--muted);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.discuss:hover {
-  color: var(--ink);
-}
-
 .weeks[data-armed="true"] [data-seg],
 .pilot[data-armed="true"] [data-fill] {
   transform: scaleX(0);
@@ -412,4 +401,43 @@
   .sources small {
     grid-column: 2;
   }
+}
+
+.artifact {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 46ch;
+}
+.artifactIcon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 48px;
+  flex: 0 0 44px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 3px 3px var(--tint);
+  color: var(--blue);
+  background: var(--panel);
+}
+.artifact p {
+  margin: 2px 0 0;
+  font-size: 14px;
+}
+.actions {
+  justify-content: space-between;
+}
+
+.connector {
+  width: 1px;
+  height: 16px;
+  margin-inline-start: 19px;
+  background: var(--blue);
+}
+.decision {
+  border-inline-start: 2px solid var(--blue);
+  padding: 9px 12px;
+  background: var(--tint);
+  border-radius: 0 8px 8px 0;
 }

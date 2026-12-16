@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { BusinessCase } from "../lib/business-cases";
 import { publicAsset } from "../lib/public-asset";
 import { Icon } from "./Icon";
@@ -43,14 +43,83 @@ const pilots: Record<
   },
 };
 
+const askWorkflows = {
+  finance: {
+    measure: [
+      "Time to reconcile monthly gross profit",
+      "Waktu rekonsiliasi laba kotor bulanan",
+    ],
+    inputs: [
+      "Sales, returns and cost of goods sold",
+      "Penjualan, retur, dan harga pokok",
+    ],
+    source: ["SAP, Odoo and Accurate", "SAP, Odoo, dan Accurate"],
+    draft: [
+      "Draft a July gross profit summary with links to the sales, returns and cost records.",
+      "Siapkan ringkasan laba kotor Juli dengan rujukan ke catatan penjualan, retur, dan harga pokok.",
+    ],
+    trial: [
+      "Compare how long Finance takes to produce and verify the gross profit summary.",
+      "Bandingkan waktu yang dibutuhkan tim Keuangan untuk menyiapkan dan memverifikasi ringkasan laba kotor.",
+    ],
+  },
+  sales: {
+    measure: [
+      "Time to explain a change in net sales",
+      "Waktu untuk menjelaskan perubahan penjualan bersih",
+    ],
+    inputs: [
+      "Net sales by month and channel",
+      "Penjualan bersih per bulan dan kanal",
+    ],
+    source: ["Shopee and SAP", "Shopee dan SAP"],
+    draft: [
+      "Draft a July sales review that separates the retail and wholesale declines.",
+      "Siapkan ringkasan penjualan Juli yang merinci penurunan di kanal ritel dan grosir.",
+    ],
+    trial: [
+      "Compare how quickly Sales can identify which channel drove the decline.",
+      "Bandingkan seberapa cepat tim Penjualan mengidentifikasi kanal yang paling berpengaruh pada penurunan.",
+    ],
+  },
+  operations: {
+    measure: [
+      "Days of warning before a stockout",
+      "Jarak peringatan sebelum stok habis",
+    ],
+    inputs: [
+      "Stock, daily usage and expected deliveries",
+      "Stok, pemakaian harian, dan jadwal kiriman",
+    ],
+    source: ["Odoo, SAP and Google Sheets", "Odoo, SAP, dan Google Sheets"],
+    draft: [
+      "Flag the two-day stock gap for Filter A and ask the warehouse manager to review the next delivery.",
+      "Tandai risiko stok Filter A kosong dua hari dan minta kepala gudang meninjau jadwal kiriman berikutnya.",
+    ],
+    trial: [
+      "Compare how far ahead the team can flag a stock gap with delivery dates included.",
+      "Bandingkan seberapa dini tim dapat menandai risiko stok kosong dengan memperhitungkan jadwal kiriman.",
+    ],
+  },
+} satisfies Record<
+  BusinessCase["id"],
+  {
+    measure: Pair;
+    inputs: Pair;
+    source: Pair;
+    draft: Pair;
+    trial: Pair;
+  }
+>;
+
 export default function PilotPlan({
   id,
   example,
-  children,
+  fromAsk,
 }: {
   id: boolean;
   example: BusinessCase;
-  children: ReactNode;
+  fromAsk: boolean;
 }) {
   const [active, setActive] = useState(0);
   const [started, setStarted] = useState(false);
@@ -63,7 +132,8 @@ export default function PilotPlan({
   const lang = id ? 1 : 0;
   const t = (en: string, bi: string) => (id ? bi : en);
   const pilot = pilots[example.id];
-  const draft = example.draft[lang];
+  const workflow = fromAsk ? askWorkflows[example.id] : example;
+  const draft = workflow.draft[lang];
   const draftWords = draft.split(" ").length;
   const peak = Math.max(pilot.todayDays, pilot.targetDays);
 
@@ -73,7 +143,7 @@ export default function PilotPlan({
       range: t("Week 1", "Minggu 1"),
       span: 1,
       label: t("Metric to agree on", "Metrik yang disepakati"),
-      value: example.measure[lang],
+      value: workflow.measure[lang],
       detail: t(
         "Capture a baseline before starting the pilot.",
         "Catat hasil saat ini sebelum pilot dimulai.",
@@ -89,7 +159,7 @@ export default function PilotPlan({
       range: t("Weeks 2-3", "Minggu 2-3"),
       span: 2,
       label: t("Data to prepare", "Data yang disiapkan"),
-      value: example.inputs[lang],
+      value: workflow.inputs[lang],
       detail: t(
         "Agree on who can access the data and who reviews the drafts.",
         "Sepakati siapa yang boleh melihat data dan siapa yang meninjau draf.",
@@ -106,7 +176,7 @@ export default function PilotPlan({
       span: 5,
       label: t("What to review", "Yang ditinjau"),
       value: t("Agent drafts and pilot results", "Draf agen dan hasil pilot"),
-      detail: example.trial[lang],
+      detail: workflow.trial[lang],
       keep: t(
         "the pilot results and the decision behind them.",
         "hasil pilot dan keputusan di baliknya.",
@@ -134,7 +204,9 @@ export default function PilotPlan({
   useEffect(() => {
     const node = root.current;
     if (!started || !node) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     if (reduce) {
       setArmed(false);
       setWeeksArmed(false);
@@ -182,7 +254,7 @@ export default function PilotPlan({
                 stagger: 0.06,
                 immediateRender: false,
               },
-              0.4,
+              0.25,
             );
           }
           tl.fromTo(
@@ -195,7 +267,7 @@ export default function PilotPlan({
               stagger: 0.07,
               immediateRender: false,
             },
-            first ? 0.18 : 0,
+            first ? 0.12 : 0,
           );
           tl.fromTo(
             "[data-fill]",
@@ -207,19 +279,43 @@ export default function PilotPlan({
               stagger: 0.12,
               immediateRender: false,
             },
-            first ? 0.32 : 0.15,
+            first ? 0.22 : 0.12,
           );
-          if (active === 2)
+          if (active === 2) {
+            const draftDuration = draftWords * 0.045;
             tl.to(
               proxy,
               {
                 v: draftWords,
-                duration: draftWords * 0.045,
+                duration: draftDuration,
                 ease: "none",
                 onUpdate: () => setWords(Math.round(proxy.v)),
               },
               0.2,
-            );
+            )
+              .fromTo(
+                "[data-handoff]",
+                { scaleY: 0 },
+                {
+                  scaleY: 1,
+                  duration: 0.25,
+                  transformOrigin: "top",
+                  ease: "power2.out",
+                },
+                draftDuration + 0.12,
+              )
+              .fromTo(
+                "[data-review-decision]",
+                { opacity: 0, y: 5 },
+                {
+                  opacity: 1,
+                  y: 0,
+                  duration: 0.32,
+                  ease: "power2.out",
+                },
+                draftDuration + 0.25,
+              );
+          }
         }, node);
       } catch {
         setArmed(false);
@@ -242,8 +338,9 @@ export default function PilotPlan({
   return (
     <section
       id="pilot"
-      className={s.pilot}
+      className={"wrap " + s.pilot}
       aria-labelledby="pilot-title"
+      tabIndex={-1}
       ref={root}
       data-armed={armed}
     >
@@ -394,12 +491,18 @@ export default function PilotPlan({
               <ul className={s.sources}>
                 <li data-rise>
                   <img
-                    src={publicAsset(`/brand/${pilot.asset}.svg`)}
+                    src={publicAsset(
+                      fromAsk && example.id === "sales"
+                        ? "/brand/shopee.svg"
+                        : fromAsk && example.id === "operations"
+                          ? "/brand/odoo.svg"
+                          : `/brand/${pilot.asset}.svg`,
+                    )}
                     alt=""
                     width={22}
                     height={16}
                   />
-                  <span>{example.source[lang]}</span>
+                  <span>{workflow.source[lang]}</span>
                   <small>{t("Read-only access", "Akses baca saja")}</small>
                 </li>
                 <li data-rise>
@@ -424,8 +527,11 @@ export default function PilotPlan({
                     </span>
                   </p>
                 </div>
-                <div className={s.decision} data-rise>
-                  <span>{t("Decision at week 8", "Keputusan di minggu 8")}</span>
+                <span className={s.connector} data-handoff aria-hidden />
+                <div className={s.decision} data-review-decision>
+                  <span>
+                    {t("Decision at week 8", "Keputusan di minggu 8")}
+                  </span>
                   <strong>
                     {t(
                       "Continue, adjust or stop",
@@ -433,8 +539,7 @@ export default function PilotPlan({
                     )}
                   </strong>
                   <small>
-                    {example.reviewer[lang]}{" "}
-                    {t("decides", "memutuskan")}
+                    {example.reviewer[lang]} {t("decides", "memutuskan")}
                   </small>
                 </div>
               </div>
@@ -466,12 +571,22 @@ export default function PilotPlan({
         </div>
       </div>
       <div className={s.actions}>
-        {children}
-        <a className={s.discuss} href="mailto:hello@nalarx.com">
-          {id
-            ? "Diskusikan alur kerja pertama dengan tim Nalar."
-            : "Discuss your first workflow with the Nalar team."}
-        </a>
+        <div className={s.artifact}>
+          <span className={s.artifactIcon}>
+            <Icon name="file" size={21} />
+          </span>
+          <div>
+            <strong>
+              {t("What you take into the pilot", "Bekal untuk memulai pilot")}
+            </strong>
+            <p>
+              {t(
+                "A baseline report, a list of approved data sources and a named reviewer.",
+                "Laporan baseline, daftar sumber data yang disetujui, dan penanggung jawab peninjauan.",
+              )}
+            </p>
+          </div>
+        </div>
       </div>
     </section>
   );

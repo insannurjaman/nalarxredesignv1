@@ -12,7 +12,8 @@ import Platform from "./Platform";
 import Artwork from "./Artwork";
 import Briefing from "./Briefing";
 import AskAnything from "./AskAnything";
-import Sections from "./Sections";
+import Sections, { FAQ } from "./Sections";
+import ClosingCTA from "./ClosingCTA";
 import s from "./Home.module.css";
 export const site = "https://nalarx.com";
 export default function Home() {
@@ -21,7 +22,12 @@ export default function Home() {
     [menu, open] = useState(""),
     [reduced, reduce] = useState(true);
   const head = useRef<HTMLElement>(null);
-  const [selectedCase, selectCase] = useState(0);
+  const [selectedCase, setSelectedCase] = useState(0);
+  const [askPilot, setAskPilot] = useState(false);
+  const selectCase = (index: number) => {
+    setSelectedCase(index);
+    setAskPilot(false);
+  };
   const [cue, startStory] = useState<{ step: number; play: boolean } | null>(
     null,
   );
@@ -218,8 +224,8 @@ export default function Home() {
             </h1>
             <p>
               {t(
-                "Nalar connects to your business systems, spots problems, and prepares the next action for your team to approve.",
-                "Nalar terhubung ke sistem perusahaan Anda, mendeteksi masalah, dan menyiapkan tindak lanjut untuk disetujui tim Anda.",
+                "Nalar reads your stock, sales, and finance records, flags what needs attention, and drafts the next move for your team to approve.",
+                "Nalar membaca catatan stok, penjualan, dan keuangan Anda, menandai yang perlu perhatian, dan merancang langkah berikutnya untuk disetujui tim Anda.",
               )}
             </p>
             <div className={s.actions}>
@@ -270,6 +276,19 @@ export default function Home() {
           selected={selectedCase}
           onSelect={selectCase}
         />
+        <AskAnything
+          id={id}
+          dark={dark}
+          reduced={reduced}
+          onPilot={(team) => {
+            const index = businessCases.findIndex(
+              (example) => example.id === team,
+            );
+            if (index < 0) return;
+            setSelectedCase(index);
+            setAskPilot(true);
+          }}
+        />
         <Platform cue={cue} id={id} reduced={reduced} />
         <div className={s.integrations}>
           <div className={"wrap " + s.stack}>
@@ -315,11 +334,6 @@ export default function Home() {
           </h2>
           {[
             [
-              t("Ask about your company", "Tanya soal perusahaan Anda"),
-              t("Answers with sources", "Jawaban dengan sumber"),
-              <AskAnything id={id} dark={dark} reduced={reduced} />,
-            ],
-            [
               t("Meet the Workers", "Kenali Workers"),
               t("12 agents", "12 agen"),
               <Workers
@@ -346,12 +360,17 @@ export default function Home() {
           ))}
         </section>
         <Sections id={id} dark={dark} reduced={reduced} />
+        <PilotPlan
+          key={businessCases[selectedCase].id + (askPilot ? "-ask" : "-case")}
+          id={id}
+          example={businessCases[selectedCase]}
+          fromAsk={askPilot}
+        />
+        <FAQ id={id} />
+        <ClosingCTA id={id} betaUrl={betaUrl} />
       </main>
       <footer className={s.footer}>
         <div className="wrap">
-          <PilotPlan id={id} example={businessCases[selectedCase]}>
-            {cta}
-          </PilotPlan>
           <div className={s.footnav}>
             {logo}
             <div id="journal">

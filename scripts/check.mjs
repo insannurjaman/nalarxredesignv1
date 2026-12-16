@@ -177,8 +177,8 @@ try {
     console.log("checked", width);
   }
   await page.setViewportSize({ width: 1440, height: 900 });
-  await expand("ask");
   const ask = page.locator("#ask");
+  assert.equal(await ask.isVisible(), true);
   await ask.scrollIntoViewIfNeeded();
   assert.equal(await ask.locator("[role='group'] button").count(), 3);
   await ask.getByText("July gross profit", { exact: true }).waitFor();
@@ -196,7 +196,19 @@ try {
   await ask
     .getByText("Which channel earned the most?", { exact: true })
     .waitFor();
-  await ask.getByText("Gross profit by channel", { exact: true }).waitFor();
+  await ask.getByText("Retail gross profit", { exact: true }).waitFor();
+  await ask
+    .getByText("Total gross profit · all channels", { exact: true })
+    .waitFor();
+  await ask.getByRole("link", { name: "See the Finance pilot" }).click();
+  await pilot
+    .getByText("Time to reconcile monthly gross profit", { exact: true })
+    .waitFor();
+  assert.equal(new URL(page.url()).hash, "#pilot");
+  const pilotInset = await pilot.evaluate(
+    (element) => element.getBoundingClientRect().left,
+  );
+  assert.ok(pilotInset >= 24, "Pilot uses the shared page gutter");
   assert.equal(await ask.locator("[data-chip]").count(), 0);
   const features = [
     "Agents",
@@ -315,6 +327,17 @@ try {
       name,
     );
   }
+  const closing = page.locator("#closing");
+  assert.equal(await page.locator("#pilot + #faq + #closing").count(), 1);
+  assert.equal(
+    await closing
+      .getByRole("link", { name: "Join the beta waitlist" })
+      .getAttribute("href"),
+    "https://nalarx.com/beta",
+  );
+  assert.equal(await closing.getByRole("button").count(), 0);
+  await closing.scrollIntoViewIfNeeded();
+  await audit(page, "Closing CTA");
   for (const item of await page.locator("#faq summary").all())
     await item.click();
   await page.setViewportSize({ width: 375, height: 812 });

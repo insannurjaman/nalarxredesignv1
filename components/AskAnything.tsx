@@ -78,7 +78,7 @@ const scenarios: { team: Pair; turns: Turn[] }[] = [
           "Which channel earned the most?",
           "Kanal mana yang menyumbang laba terbesar?",
         ],
-        label: ["Gross profit by channel", "Laba kotor per kanal"],
+        label: ["Retail gross profit", "Laba kotor ritel"],
         figure: ["0.92", "0,92"],
         prefix: "Rp",
         unit: ["billion", "miliar"],
@@ -101,7 +101,10 @@ const scenarios: { team: Pair; turns: Turn[] }[] = [
             asset: "odoo",
             label: ["Wholesale", "Grosir"],
             value: ["Rp0.61 billion", "Rp0,61 miliar"],
-            record: ["Wholesale orders · July 2026", "Pesanan grosir · Juli 2026"],
+            record: [
+              "Wholesale orders · July 2026",
+              "Pesanan grosir · Juli 2026",
+            ],
             share: 0.33,
           },
           {
@@ -109,7 +112,10 @@ const scenarios: { team: Pair; turns: Turn[] }[] = [
             asset: "accurate",
             label: ["Export", "Ekspor"],
             value: ["Rp0.31 billion", "Rp0,31 miliar"],
-            record: ["Export invoices · July 2026", "Faktur ekspor · Juli 2026"],
+            record: [
+              "Export invoices · July 2026",
+              "Faktur ekspor · Juli 2026",
+            ],
             share: 0.17,
           },
         ],
@@ -140,7 +146,10 @@ const scenarios: { team: Pair; turns: Turn[] }[] = [
             asset: "shopee",
             label: ["Retail sales change", "Perubahan penjualan ritel"],
             value: ["−Rp600 million", "−Rp600 juta"],
-            record: ["Store orders · June to July", "Pesanan toko · Juni ke Juli"],
+            record: [
+              "Store orders · June to July",
+              "Pesanan toko · Juni ke Juli",
+            ],
             share: 0.8,
           },
           {
@@ -177,7 +186,10 @@ const scenarios: { team: Pair; turns: Turn[] }[] = [
             asset: "shopee",
             label: ["Bekasi store", "Toko Bekasi"],
             value: ["−Rp240 million", "−Rp240 juta"],
-            record: ["Store orders · June to July", "Pesanan toko · Juni ke Juli"],
+            record: [
+              "Store orders · June to July",
+              "Pesanan toko · Juni ke Juli",
+            ],
             share: 0.4,
           },
           {
@@ -185,7 +197,10 @@ const scenarios: { team: Pair; turns: Turn[] }[] = [
             asset: "shopee",
             label: ["Surabaya store", "Toko Surabaya"],
             value: ["−Rp210 million", "−Rp210 juta"],
-            record: ["Store orders · June to July", "Pesanan toko · Juni ke Juli"],
+            record: [
+              "Store orders · June to July",
+              "Pesanan toko · Juni ke Juli",
+            ],
             share: 0.35,
           },
           {
@@ -193,7 +208,10 @@ const scenarios: { team: Pair; turns: Turn[] }[] = [
             asset: "shopee",
             label: ["Other stores", "Toko lainnya"],
             value: ["−Rp150 million", "−Rp150 juta"],
-            record: ["Store orders · June to July", "Pesanan toko · Juni ke Juli"],
+            record: [
+              "Store orders · June to July",
+              "Pesanan toko · Juni ke Juli",
+            ],
             share: 0.25,
           },
         ],
@@ -262,7 +280,10 @@ const scenarios: { team: Pair; turns: Turn[] }[] = [
           {
             name: "Odoo",
             asset: "odoo",
-            label: ["Bekasi stock after transfer", "Stok Bekasi setelah transfer"],
+            label: [
+              "Bekasi stock after transfer",
+              "Stok Bekasi setelah transfer",
+            ],
             value: ["180 units · 9 days", "180 unit · 9 hari"],
             record: ["Warehouse stock · today", "Stok gudang · hari ini"],
             share: 0.64,
@@ -301,19 +322,24 @@ type Phase = {
   follow: boolean;
 };
 
+const pilotTeams = ["finance", "sales", "operations"] as const;
+
 export default function AskAnything({
   id,
   dark,
   reduced,
+  onPilot,
 }: {
   id: boolean;
   dark: boolean;
   reduced: boolean;
+  onPilot: (team: (typeof pilotTeams)[number]) => void;
 }) {
   const lang = Number(id);
   const t = (en: string, bi: string) => (id ? bi : en);
   const stage = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
+  const currentQuestion = useRef<HTMLParagraphElement>(null);
   const timeline = useRef<{ pause(): void; resume(): void } | null>(null);
   const exit = useRef(0);
   const language = useRef(lang);
@@ -329,15 +355,23 @@ export default function AskAnything({
     sources: false,
     follow: false,
   });
+  const [showSources, setShowSources] = useState(false);
   const [open, setOpen] = useState<number | null>(null);
   const scenario = scenarios[selection];
   const current = scenario.turns[turn];
+  const financeFollowUp = selection === 0 && turn === 1;
   const groups = current.sources.reduce<
     { asset: string; name: string; first: number; last: number }[]
   >((list, source, index) => {
     const open = list[list.length - 1];
     if (open && open.asset === source.asset) open.last = index;
-    else list.push({ asset: source.asset, name: source.name, first: index, last: index });
+    else
+      list.push({
+        asset: source.asset,
+        name: source.name,
+        first: index,
+        last: index,
+      });
     return list;
   }, []);
   const qWords = current.question[lang].split(" ").length;
@@ -455,7 +489,12 @@ export default function AskAnything({
           tl.fromTo(
             '[data-packet="out"]',
             { left: "0%", opacity: 1 },
-            { left: "100%", duration: 0.36, ease: "none", immediateRender: false },
+            {
+              left: "100%",
+              duration: 0.36,
+              ease: "none",
+              immediateRender: false,
+            },
             brainAt + 0.3,
           );
           const answerAt = brainAt + 0.7;
@@ -480,12 +519,13 @@ export default function AskAnything({
                 note: noteWords,
                 duration: noteWords * 0.035,
                 ease: "none",
-                onUpdate: () => active && patch({ note: Math.ceil(state.note) }),
+                onUpdate: () =>
+                  active && patch({ note: Math.ceil(state.note) }),
               },
               answerAt + 0.2,
             );
           const sourcesAt = answerAt + 0.3 + noteWords * 0.035;
-          const followAt = sourcesAt + 0.3 + current.sources.length * 0.07;
+          const followAt = answerAt + 0.28 + noteWords * 0.035;
           tl.addLabel("sources", sourcesAt)
             .call(() => active && patch({ sources: true }), [], sourcesAt)
             .fromTo(
@@ -543,9 +583,14 @@ export default function AskAnything({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [started, selection, turn, run, reduced, lang]);
 
+  useEffect(() => {
+    if (turn > 0) currentQuestion.current?.focus();
+  }, [turn]);
+
   const go = (next: { selection?: number; turn?: number }) => {
     const apply = () => {
       setOpen(null);
+      setShowSources(false);
       setPhase({
         q: 0,
         read: -1,
@@ -593,7 +638,13 @@ export default function AskAnything({
               key={item.team[0]}
               type="button"
               aria-pressed={selection === index}
-              onClick={() => go({ selection: index, turn: 0 })}
+              onClick={() => {
+                if (selection !== index || turn !== 0)
+                  go({ selection: index, turn: 0 });
+                if (window.matchMedia("(max-width: 820px)").matches) {
+                  stage.current?.scrollIntoView({ block: "start" });
+                }
+              }}
             >
               <span>
                 <small>{item.team[lang]}</small>
@@ -604,237 +655,286 @@ export default function AskAnything({
           ))}
         </div>
       </div>
-      <div className={"ss-stage " + s.stage} ref={stage}>
-        <WorkspaceFrame
-          label="Nalar Chat · Web"
-          detail={t("Sample data", "Data contoh")}
-        >
-          <div className={s.workspace} ref={content}>
-            <div className={s.thread}>
-              {scenario.turns.slice(0, turn + 1).map((item, index) => (
-                <Fragment key={index}>
-                  <p className={s.question}>
-                    <Stream
-                      text={item.question[lang]}
-                      count={index < turn ? 99 : phase.q}
-                    />
-                  </p>
-                  {index < turn && (
-                    <div className={s.recap}>
-                      <Icon name="check" size={14} />
-                      <span>{item.label[lang]}</span>
-                      <strong>
-                        {item.prefix}
-                        {item.figure[lang]}
-                        {item.unit[lang] === "%" ? "%" : " " + item.unit[lang]}
-                      </strong>
-                    </div>
-                  )}
-                </Fragment>
-              ))}
-            </div>
-            <div
-              className={s.flow}
-              data-reading={phase.read >= 0 && !phase.answered}
-              data-answered={phase.answered}
-              aria-hidden
-            >
-              <div className={s.feed}>
-                {groups.map((group) => (
-                  <span
-                    key={group.asset + group.first}
-                    title={
-                      group.last > group.first
-                        ? `${group.name} · ${group.last - group.first + 1} ${t("records", "catatan")}`
-                        : group.name
-                    }
-                    data-read={phase.read >= group.first}
-                    data-active={
-                      phase.read >= group.first && phase.read <= group.last
-                    }
-                  >
-                    <img
-                      src={publicAsset(`/brand/${group.asset}.svg`)}
-                      alt=""
-                      width={29}
-                      height={21}
-                    />
-                    {group.last > group.first && (
-                      <b>{group.last - group.first + 1}</b>
+      <div className={s.stage}>
+        <div className="ss-stage" ref={stage}>
+          <WorkspaceFrame
+            label="Nalar Chat · Web"
+            detail={t("Pilot data example", "Contoh data pilot")}
+          >
+            <div className={s.workspace} ref={content}>
+              <div className={s.thread}>
+                {scenario.turns.slice(0, turn + 1).map((item, index) => (
+                  <Fragment key={index}>
+                    <p
+                      className={s.question}
+                      ref={index === turn ? currentQuestion : undefined}
+                      tabIndex={index === turn ? -1 : undefined}
+                    >
+                      <Stream
+                        text={item.question[lang]}
+                        count={index < turn ? 99 : phase.q}
+                      />
+                    </p>
+                    {index < turn && (
+                      <div className={s.recap}>
+                        <Icon name="check" size={14} />
+                        <span>{item.label[lang]}</span>
+                        <strong>
+                          {item.prefix}
+                          {item.figure[lang]}
+                          {item.unit[lang] === "%"
+                            ? "%"
+                            : " " + item.unit[lang]}
+                        </strong>
+                      </div>
                     )}
-                  </span>
+                  </Fragment>
                 ))}
               </div>
-              <i className={s.wire}>
-                <i data-packet="in" />
-              </i>
-              <div className={s.brain} data-art>
-                <ParticleArt
-                  index={0}
-                  dark={dark}
-                  reduced={reduced}
-                  mask={`url(${plate(0)})`}
-                />
-                <span>Brain</span>
-              </div>
-              <i className={s.wire}>
-                <i data-packet="out" />
-              </i>
-              <span className={s.output} data-done={phase.answered}>
-                <Icon name={phase.answered ? "check" : "file"} size={22} />
-              </span>
-            </div>
-            <div
-              key={`${selection}-${turn}-${lang}`}
-              className={s.answer}
-              data-answered={phase.answered}
-              data-sources={phase.sources}
-              data-follow={phase.follow}
-            >
-              <div className={s.summary} aria-hidden={!phase.answered}>
-                <div className={s.metric}>
-                  <span>{current.label[lang]}</span>
-                  <strong>
-                    <span className={s.sr}>
-                      {current.prefix}
-                      {current.figure[lang]} {current.unit[lang]}
+              <div
+                className={s.flow}
+                data-reading={phase.read >= 0 && !phase.answered}
+                data-answered={phase.answered}
+                aria-hidden
+              >
+                <div className={s.feed}>
+                  {groups.map((group) => (
+                    <span
+                      key={group.asset + group.first}
+                      title={
+                        group.last > group.first
+                          ? `${group.name} · ${group.last - group.first + 1} ${t("records", "catatan")}`
+                          : group.name
+                      }
+                      data-read={phase.read >= group.first}
+                      data-active={
+                        phase.read >= group.first && phase.read <= group.last
+                      }
+                    >
+                      <img
+                        src={publicAsset(`/brand/${group.asset}.svg`)}
+                        alt=""
+                        width={29}
+                        height={21}
+                      />
+                      {group.last > group.first && (
+                        <b>{group.last - group.first + 1}</b>
+                      )}
                     </span>
-                    <span aria-hidden>
-                      {current.prefix}
-                      <Roll>
-                        {phase.answered ? current.figure[lang] : current.zero}
-                      </Roll>
-                      {current.unit[lang] === "%" && "%"}
-                    </span>
-                    {current.unit[lang] !== "%" && (
-                      <small aria-hidden>{current.unit[lang]}</small>
-                    )}
-                  </strong>
+                  ))}
                 </div>
-                {current.cover && (
-                  <div className={s.cover}>
-                    <div className={s.coverTrack}>
-                      <i
-                        className={s.coverStock}
-                        data-fill="cover"
-                        style={{
-                          width: `${(current.cover.days / current.cover.scale) * 100}%`,
-                        }}
-                      />
-                      <i
-                        className={s.coverGap}
-                        data-fill="cover"
-                        style={{
-                          left: `${(current.cover.days / current.cover.scale) * 100}%`,
-                          width: `${((current.cover.delivery - current.cover.days) / current.cover.scale) * 100}%`,
-                        }}
-                      />
-                      <i
-                        className={s.coverDelivery}
-                        style={{
-                          left: `${(current.cover.delivery / current.cover.scale) * 100}%`,
-                        }}
-                      />
+                <i className={s.wire}>
+                  <i data-packet="in" />
+                </i>
+                <div className={s.brain} data-art>
+                  <ParticleArt
+                    index={0}
+                    dark={dark}
+                    reduced={reduced}
+                    mask={`url(${plate(0)})`}
+                  />
+                  <span>Brain</span>
+                </div>
+                <i className={s.wire}>
+                  <i data-packet="out" />
+                </i>
+                <span className={s.output} data-done={phase.answered}>
+                  <Icon name={phase.answered ? "check" : "file"} size={22} />
+                </span>
+              </div>
+              <div
+                key={`${selection}-${turn}-${lang}`}
+                className={s.answer}
+                data-answered={phase.answered}
+                data-sources={phase.sources}
+                data-follow={phase.follow}
+              >
+                <div className={s.summary} aria-hidden={!phase.answered}>
+                  <div className={s.metric}>
+                    <span>{current.label[lang]}</span>
+                    <strong>
+                      <span className={s.sr}>
+                        {current.prefix}
+                        {current.figure[lang]} {current.unit[lang]}
+                      </span>
+                      <span aria-hidden>
+                        {current.prefix}
+                        <Roll>
+                          {phase.answered ? current.figure[lang] : current.zero}
+                        </Roll>
+                        {current.unit[lang] === "%" && "%"}
+                      </span>
+                      {current.unit[lang] !== "%" && (
+                        <small aria-hidden>{current.unit[lang]}</small>
+                      )}
+                    </strong>
+                  </div>
+                  {current.cover && (
+                    <div className={s.cover}>
+                      <div className={s.coverTrack}>
+                        <i
+                          className={s.coverStock}
+                          data-fill="cover"
+                          style={{
+                            width: `${(current.cover.days / current.cover.scale) * 100}%`,
+                          }}
+                        />
+                        <i
+                          className={s.coverGap}
+                          data-fill="cover"
+                          style={{
+                            left: `${(current.cover.days / current.cover.scale) * 100}%`,
+                            width: `${((current.cover.delivery - current.cover.days) / current.cover.scale) * 100}%`,
+                          }}
+                        />
+                        <i
+                          className={s.coverDelivery}
+                          style={{
+                            left: `${(current.cover.delivery / current.cover.scale) * 100}%`,
+                          }}
+                        />
+                      </div>
+                      <div className={s.coverLegend}>
+                        <span>
+                          <i className={s.coverStock} />
+                          {t("3 days on hand", "Stok 3 hari")}
+                        </span>
+                        <span>
+                          <i className={s.coverGap} />
+                          {t("2 days short", "Kurang 2 hari")}
+                        </span>
+                        <span>
+                          <i className={s.coverDelivery} />
+                          {t("Delivery in 5 days", "Kiriman 5 hari lagi")}
+                        </span>
+                      </div>
                     </div>
-                    <div className={s.coverLegend}>
-                      <span>
-                        <i className={s.coverStock} />
-                        {t("3 days on hand", "Stok 3 hari")}
-                      </span>
-                      <span>
-                        <i className={s.coverGap} />
-                        {t("2 days short", "Kurang 2 hari")}
-                      </span>
-                      <span>
-                        <i className={s.coverDelivery} />
-                        {t("Delivery in 5 days", "Kiriman 5 hari lagi")}
-                      </span>
-                    </div>
+                  )}
+                  <p>
+                    <Stream
+                      text={current.note[lang]}
+                      count={phase.answered ? phase.note : 0}
+                    />
+                  </p>
+                </div>
+                {!phase.answered && (
+                  <span className={s.checking} role="status">
+                    {t("Checking connected sources…", "Memeriksa sumber data…")}
+                  </span>
+                )}
+                {turn < scenario.turns.length - 1 && (
+                  <div className={s.follow} data-chip>
+                    <span>{t("Ask a follow-up", "Tanya lanjutan")}</span>
+                    <button
+                      type="button"
+                      disabled={!phase.follow}
+                      onClick={() => go({ turn: turn + 1 })}
+                    >
+                      {scenario.turns[turn + 1].question[lang]}
+                      <Icon name="arrow" size={16} />
+                    </button>
                   </div>
                 )}
-                <p>
-                  <Stream
-                    text={current.note[lang]}
-                    count={phase.answered ? phase.note : 0}
-                  />
-                </p>
-              </div>
-              {!phase.answered && (
-                <span className={s.checking} role="status">
-                  {t("Checking connected sources…", "Memeriksa sumber data…")}
-                </span>
-              )}
-              <div className={s.provenance} aria-hidden={!phase.sources}>
-                <div className={s.provHead}>
-                  <span>{t("Calculated from", "Dihitung dari")}</span>
-                  <small>
-                    {current.sources.length} {t("records", "catatan")}
-                  </small>
-                </div>
-                <ul>
-                  {current.sources.map((source, index) => (
-                    <li key={index} data-row data-open={open === index}>
-                      <button
-                        type="button"
-                        aria-expanded={open === index}
-                        aria-controls={`ask-record-${index}`}
-                        disabled={!phase.sources}
-                        onClick={() => setOpen(open === index ? null : index)}
-                      >
-                        <img
-                          src={publicAsset(`/brand/${source.asset}.svg`)}
-                          alt=""
-                          width={22}
-                          height={16}
-                        />
-                        <span className={s.rowLabel}>
-                          <small>{source.name}</small>
-                          {source.label[lang]}
-                        </span>
-                        <span className={s.rowValue}>
-                          {source.value[lang]}
-                        </span>
-                      </button>
-                      {source.share !== undefined && (
-                        <span className={s.track} aria-hidden>
-                          <i
-                            data-fill="row"
-                            style={{ width: `${source.share * 100}%` }}
-                          />
-                        </span>
+                <button
+                  type="button"
+                  className={s.sourcesToggle}
+                  disabled={!phase.sources}
+                  aria-expanded={showSources}
+                  aria-controls="ask-sources"
+                  onClick={() => setShowSources(!showSources)}
+                >
+                  {showSources
+                    ? t("Hide sources", "Sembunyikan sumber")
+                    : t(
+                        `View ${current.sources.length} sources`,
+                        `Lihat ${current.sources.length} sumber`,
                       )}
-                      <span
-                        id={`ask-record-${index}`}
-                        className={s.record}
-                        hidden={open !== index}
-                      >
-                        <Icon name="file" size={14} />
-                        {source.record[lang]}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-                <p className={s.total}>
-                  <span>{t("Result", "Hasil")}</span>
-                  <strong>{current.total[lang]}</strong>
-                </p>
-              </div>
-              {turn < scenario.turns.length - 1 && (
-                <div className={s.follow} data-chip>
-                  <span>{t("Ask a follow-up", "Tanya lanjutan")}</span>
-                  <button
-                    type="button"
-                    disabled={!phase.follow}
-                    onClick={() => go({ turn: turn + 1 })}
-                  >
-                    {scenario.turns[turn + 1].question[lang]}
-                    <Icon name="arrow" size={15} />
-                  </button>
+                  <Icon name="down" size={16} />
+                </button>
+                <div
+                  id="ask-sources"
+                  className={s.provenance}
+                  data-expanded={showSources}
+                  aria-hidden={!phase.sources}
+                >
+                  <div className={s.provHead}>
+                    <span>{t("Calculated from", "Dihitung dari")}</span>
+                    <small>
+                      {current.sources.length} {t("records", "catatan")}
+                    </small>
+                  </div>
+                  <ul>
+                    {current.sources.map((source, index) => (
+                      <li key={index} data-row data-open={open === index}>
+                        <button
+                          type="button"
+                          aria-expanded={open === index}
+                          aria-controls={`ask-record-${index}`}
+                          disabled={!phase.sources}
+                          onClick={() => setOpen(open === index ? null : index)}
+                        >
+                          <img
+                            src={publicAsset(`/brand/${source.asset}.svg`)}
+                            alt=""
+                            width={22}
+                            height={16}
+                          />
+                          <span className={s.rowLabel}>
+                            <small>{source.name}</small>
+                            {source.label[lang]}
+                          </span>
+                          <span className={s.rowValue}>
+                            {source.value[lang]}
+                          </span>
+                        </button>
+                        {source.share !== undefined && (
+                          <span className={s.track} aria-hidden>
+                            <i
+                              data-fill="row"
+                              style={{ width: `${source.share * 100}%` }}
+                            />
+                          </span>
+                        )}
+                        <span
+                          id={`ask-record-${index}`}
+                          className={s.record}
+                          hidden={open !== index}
+                        >
+                          <Icon name="file" size={14} />
+                          {source.record[lang]}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className={s.total}>
+                    <span>
+                      {financeFollowUp
+                        ? t(
+                            "Total gross profit · all channels",
+                            "Total laba kotor · semua kanal",
+                          )
+                        : t("Result", "Hasil")}
+                    </span>
+                    <strong>{current.total[lang]}</strong>
+                  </p>
                 </div>
-              )}
+              </div>
             </div>
-          </div>
-        </WorkspaceFrame>
+          </WorkspaceFrame>
+        </div>
+        <div className={s.handoff}>
+          <a
+            className="textlink"
+            href="#pilot"
+            onClick={() => onPilot(pilotTeams[selection])}
+          >
+            {t(
+              `See the ${scenario.team[lang]} pilot`,
+              `Lihat pilot ${scenario.team[lang]}`,
+            )}
+            <Icon name="arrow" size={16} />
+          </a>
+        </div>
       </div>
     </section>
   );

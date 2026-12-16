@@ -148,8 +148,8 @@ export default function Platform({ id, reduced, cue }: Props) {
             {t("Behind the Bekasi example", "Di balik contoh stok Bekasi")}
           </div>
           <h2>
-            {t("Where the answer", "Dari mana")}{" "}
-            <em>{t("comes from.", "jawabannya?")}</em>
+            {t("From stock alert", "Dari peringatan stok")}{" "}
+            <em>{t("to approval.", "hingga persetujuan.")}</em>
           </h2>
           <div
             className={s.list}
@@ -225,15 +225,14 @@ export default function Platform({ id, reduced, cue }: Props) {
                         </strong>
                       </div>
                       <div className={s.bars}>
-                        {Array.from({ length: 20 }, (_, n) => (
+                        {Array.from({ length: 9 }, (_, n) => (
                           <i
                             key={n}
                             style={{
-                              transitionDelay:
-                                Math.abs(n - (i ? 17 : 4)) * 44 + "ms",
+                              transitionDelay: Math.abs(n - 4) * 60 + "ms",
                             }}
                             data-filled={n < coverage[i]}
-                            data-shift={forecast && i === 0 && n >= 4 && n < 10}
+                            data-shift={forecast && i === 0 && n >= 3 && n < 7}
                           />
                         ))}
                       </div>
@@ -277,7 +276,7 @@ export default function Platform({ id, reduced, cue }: Props) {
             . {status[step].join(". ")}
           </div>
           <div className={s.controls}>
-            <span>{t("Sample data", "Data contoh")}</span>
+            <span>{t("Pilot data example", "Contoh data pilot")}</span>
 
             {approval ? (
               <a href="#briefing">

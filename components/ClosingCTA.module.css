@@ -1,0 +1,214 @@
+.closing {
+  padding-block: clamp(28px, 5vw, 68px);
+}
+.panel {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(17px, 3vw, 40px);
+  min-height: clamp(460px, 44vw, 610px);
+  overflow: hidden;
+  padding: clamp(28px, 5.3vw, 82px);
+  border-radius: clamp(16px, 2vw, 28px);
+  color: #fff9f1;
+  background:
+    radial-gradient(ellipse at 87% 65%, #ba3d21, transparent 52%),
+    linear-gradient(115deg, #722217 0%, #922919 54%, #b2361e 100%);
+}
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(#ffb28b90 0.75px, transparent 0.9px) 0 0 / 4px 4px;
+  mask-image: linear-gradient(103deg, transparent 18%, #0006 50%, #000 100%);
+}
+.copy {
+  position: relative;
+  z-index: 1;
+}
+.copy h2 {
+  margin: 0;
+  font-size: clamp(42px, 5.35vw, 83px);
+  font-weight: 510;
+  line-height: 0.99;
+  letter-spacing: -0.065em;
+  text-wrap: balance;
+}
+.copy h2 em {
+  display: block;
+  margin-top: 4px;
+  font-size: 1.1em;
+}
+.copy p {
+  max-width: 38ch;
+  margin: 22px 0 0;
+  color: #fff0e5;
+  font-size: clamp(16px, 1.4vw, 20px);
+}
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 19px;
+  margin-top: 28px;
+}
+a.primary {
+  color: #221b18;
+  background: #fff7f1;
+}
+a.primary:hover {
+  color: #221b18;
+  background: #ffe1d2;
+}
+.contact {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #fff9f1;
+  font-size: 14px;
+  font-weight: 550;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.contact:hover {
+  color: #ffe1d2;
+}
+.artwork {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 600px;
+  aspect-ratio: 1.29;
+  justify-self: center;
+  pointer-events: none;
+}
+.rim,
+.disc,
+.mark,
+.sales,
+.operations,
+.workers,
+.sweep {
+  position: absolute;
+}
+.rim {
+  inset: 6% 7%;
+  border: 1px solid #ffc69b65;
+  border-radius: 50%;
+  transform: rotate(-18deg);
+}
+.disc {
+  inset: 7% 13%;
+  border-radius: 50%;
+  background:
+    radial-gradient(#ffdfb56b 0.65px, transparent 0.9px) 0 0 / 4px 4px,
+    radial-gradient(
+      ellipse at 54% 72%,
+      #652117 2%,
+      #883120 48%,
+      #c7653b 73%,
+      #f2a369 100%
+    );
+  box-shadow:
+    0 16px 64px -21px #3d140fb3,
+    inset 0 0 30px #ff9b6840;
+  transform: rotate(-12deg);
+  mask-image: radial-gradient(ellipse, black 49%, #000d 63%, transparent 82%);
+}
+.mark {
+  inset: 0 -8% -8%;
+  transform: rotate(-16deg);
+  background: linear-gradient(147deg, #fdaa78 10%, #ffc58b69 48%, #eb8155 93%);
+  mask: var(--closing-mark) center / contain no-repeat;
+  opacity: 0.5;
+}
+.sales,
+.operations,
+.workers {
+  transform: rotate(var(--angle));
+  filter: drop-shadow(0 9px 11px #501b1496);
+}
+.sales {
+  --angle: -16deg;
+  inset: 8% 68% 37% -5%;
+  background: #fbbb91;
+  mask: var(--closing-sales) center / contain no-repeat;
+}
+.operations {
+  --angle: 14deg;
+  inset: 7% -2% 38% 64%;
+  background: #a9dfca;
+  mask: var(--closing-operations) center / contain no-repeat;
+}
+.workers {
+  --angle: -6deg;
+  inset: 0 15% -6% 8%;
+  z-index: 2;
+  background: #ffe0ac;
+  mask: var(--closing-workers) center / contain no-repeat;
+}
+.sweep {
+  inset: 12%;
+  z-index: 3;
+  border-radius: 50%;
+  background: linear-gradient(
+      113deg,
+      transparent 38%,
+      #ffcc884a 50%,
+      transparent 62%
+    )
+    120% 0 / 250% 100%;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .artwork[data-entered] :is(.sales, .operations, .workers) {
+    animation: portrait-settle 1s var(--ease) both;
+  }
+  .artwork[data-entered] .sales {
+    animation-delay: 0.16s;
+  }
+  .artwork[data-entered] .operations {
+    animation-delay: 0.29s;
+  }
+  .artwork[data-entered] .sweep {
+    animation: grain-sweep 1.5s 0.62s ease-out both;
+  }
+}
+@keyframes portrait-settle {
+  from {
+    opacity: 0;
+    transform: translateY(16px) rotate(calc(var(--angle) - 6deg)) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(var(--angle));
+  }
+}
+@keyframes grain-sweep {
+  0% {
+    opacity: 0;
+    background-position: 120% 0;
+  }
+  28%,
+  58% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    background-position: 0 0;
+  }
+}
+@media (max-width: 850px) {
+  .panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    min-height: 0;
+    padding: clamp(23px, 6vw, 48px);
+  }
+  .artwork {
+    max-width: 420px;
+  }
+}

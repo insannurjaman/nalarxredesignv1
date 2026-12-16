@@ -51,3 +51,9 @@ Chrome tests checked automatic progression and restart, reduced motion, WebGL fa
 The Stageshow payout-flow sequence informed the single on-entry request, shield scan, decision and audit confirmation. Selecting another team reruns the check. Reduced motion shows the result immediately. The workspace uses the existing Window component and Nalar portraits.
 
 Checked Chrome at 320, 390, 920 and 1440 CSS pixels. Stageshow's 390 and 1440 recordings flagged the shared phone styles, window border and sampling gaps. Its injected verification attribute also caused a hydration warning during capture. Icon dimensions were adjusted after review. No physical device or continuous frame-rate verification.
+
+## Ask to pilot walkthrough
+
+The Stageshow chat and payout examples informed the source-to-Brain sequence and the line drawn from the pilot draft to the review decision. The follow-up appears as the answer settles. On narrow screens the source list expands on demand, and the pilot link carries the team and question topic into an illustrative workflow. The pilot shares the page gutter.
+
+Chrome checks covered the Finance follow-up, source disclosure, pilot handoff, review stage and shared inset at 320, 390, 768 and 1512 CSS pixels. Stageshow captures at 390 and 1440 flagged compact window framing, shared kit styles and sampling gaps. The automated gate did not pass. No physical-device animation timing was measured.
