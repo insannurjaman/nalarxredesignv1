@@ -470,7 +470,7 @@ export default function PilotPlan({
                   <i aria-hidden>
                     <b
                       data-fill
-                      style={{ width: "100%" }}
+                      style={{ width: `${(pilot.todayDays / peak) * 100}%` }}
                     />
                   </i>
                 </div>
@@ -480,7 +480,7 @@ export default function PilotPlan({
                   <i aria-hidden>
                     <b
                       data-fill
-                      style={{ width: "100%" }}
+                      style={{ width: `${(pilot.targetDays / peak) * 100}%` }}
                     />
                   </i>
                 </div>
