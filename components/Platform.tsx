@@ -1,6 +1,7 @@
 import { publicAsset } from "../lib/public-asset";
 import { useEffect, useRef, useState } from "react";
 import { Roll } from "./stage/Roll";
+import { WorkspaceBar } from "./ProductPreview";
 import { Icon } from "./Icon";
 import s from "./Platform.module.css";
 
@@ -84,16 +85,16 @@ export default function Platform({ id, reduced, cue }: Props) {
 
   const roles = [
     t(
-      "Uses the same stock metric across warehouses.",
-      "Menghitung stok tiap gudang dengan rumus yang sama.",
+      "Reads the stock record and applies one metric across warehouses.",
+      "Membaca catatan stok dan memakai rumus yang sama untuk tiap gudang.",
     ),
     t(
       "Flag low stock and draft a transfer.",
       "Mendeteksi stok menipis dan menyusun draf transfer.",
     ),
     t(
-      "Limits access by role and logs each step.",
-      "Membatasi akses sesuai peran dan mencatat aktivitas.",
+      "Shows who can see the draft and who can approve it.",
+      "Menunjukkan siapa yang boleh melihat dan menyetujui draf.",
     ),
   ];
   const status = [
@@ -138,12 +139,17 @@ export default function Platform({ id, reduced, cue }: Props) {
       <div className={"wrap " + s.layout} id="how-it-works">
         <div className={s.copy}>
           <div className={s.eyebrow}>
-            <img src={publicAsset("/brand/mark.svg")} width="16" height="16" alt="" />
-            {t("Nalar in action", "Cara kerja Nalar")}
+            <img
+              src={publicAsset("/brand/mark.svg")}
+              width="16"
+              height="16"
+              alt=""
+            />
+            {t("Behind the Bekasi example", "Di balik contoh stok Bekasi")}
           </div>
           <h2>
-            {t("Will Bekasi run", "Kapan stok Bekasi")}{" "}
-            <em>{t("out of stock?", "akan habis?")}</em>
+            {t("Where the answer", "Dari mana")}{" "}
+            <em>{t("comes from.", "jawabannya?")}</em>
           </h2>
           <div
             className={s.list}
@@ -181,14 +187,20 @@ export default function Platform({ id, reduced, cue }: Props) {
             aria-hidden="true"
           >
             <div className={s.sheet}>
-              <div className={s.top}>
-                <Icon
-                  name={approval ? "lock" : forecast ? "file" : "data"}
-                  size={18}
-                />
-                {approval ? "Vault" : forecast ? "WhatsApp" : "Odoo"}{" "}
-                <span className="mono">SKU-A14</span>
-              </div>
+              <WorkspaceBar
+                icon={approval ? "lock" : forecast ? "file" : "data"}
+                label={
+                  approval
+                    ? t("Vault · Access review", "Vault · Tinjauan akses")
+                    : forecast
+                      ? t(
+                          "Workspace · Transfer draft",
+                          "Workspace · Draf transfer",
+                        )
+                      : t("Odoo · Inventory", "Odoo · Persediaan")
+                }
+                detail="SKU-A14"
+              />
               <div className={s.title}>
                 <Roll variant="fade">{title}</Roll>
               </div>

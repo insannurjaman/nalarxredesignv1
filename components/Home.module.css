@@ -1,13 +1,14 @@
 .skip {
   position: fixed;
-  top: -100px;
+  top: 10px;
+  left: 10px;
+  clip-path: inset(50%);
   background: var(--panel);
   padding: 12px;
   z-index: 10;
 }
 .skip:focus {
-  top: 10px;
-  left: 10px;
+  clip-path: none;
 }
 .logo {
   display: flex;
@@ -34,7 +35,6 @@
 .tools,
 .actions,
 .stack,
-.end,
 .legal,
 .footnav,
 .footnav > div,
@@ -250,13 +250,6 @@
   opacity: 1;
   filter: none;
 }
-.end {
-  padding-block: var(--section);
-  justify-content: space-between;
-}
-.end h2 {
-  font-size: clamp(58px, 6.3vw, 106px);
-}
 .footnav,
 .legal {
   border-top: 1px solid var(--line);
@@ -286,50 +279,6 @@
   width: 44px;
   border: 1px solid var(--line);
   border-radius: 100%;
-}
-.modal {
-  padding: 0;
-  border: 0;
-  border-radius: 18px;
-  width: min(490px, 92vw);
-  background: var(--panel);
-  color: var(--ink);
-}
-.modal::backdrop {
-  background: rgba(10, 13, 20, 0.55);
-}
-.modal > div {
-  padding: 50px 34px 32px;
-}
-.close {
-  position: absolute;
-  right: 6px;
-  top: 6px;
-}
-.modal h2 {
-  font-size: 40px;
-}
-.modal p {
-  margin-block: 18px 25px;
-}
-.modal label {
-  font-size: 15px;
-  font-weight: 540;
-  display: block;
-}
-.modal select {
-  display: block;
-  padding: 11px;
-  width: 100%;
-  margin-top: 7px;
-  border: 1px solid var(--muted);
-  background: var(--paper);
-  border-radius: 8px;
-}
-.modal small {
-  display: block;
-  color: var(--muted);
-  margin-top: 16px;
 }
 @media (max-width: 1100px) {
   .nav {
@@ -501,7 +450,6 @@
     width: 100%;
     max-width: 110px;
   }
-  .end,
   .footnav {
     align-items: start;
     flex-direction: column;
@@ -546,13 +494,102 @@
   filter: grayscale(1) contrast(1.8) invert(1);
 }
 .pop,
-.mobile,
-.modal[open] {
+.mobile {
   animation: open 0.32s var(--ease);
 }
 @keyframes open {
   from {
     opacity: 0;
     transform: translateY(6px);
+  }
+}
+
+.betaNote {
+  display: block;
+  max-width: 42ch;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.explorer {
+  padding-block: clamp(52px, 6vw, 100px);
+}
+.explorer h2 {
+  margin-bottom: 22px;
+  font-size: clamp(40px, 4.2vw, 66px);
+}
+.explorer > details {
+  border-top: 1px solid var(--line);
+}
+.explorer > details:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.explorer > details > summary {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: clamp(10px, 3vw, 40px);
+  align-items: center;
+  min-height: 60px;
+  padding-block: 10px;
+  list-style: none;
+  cursor: pointer;
+  font-weight: 540;
+}
+.explorer > details > summary::-webkit-details-marker {
+  display: none;
+}
+.explorer > details > summary:hover {
+  color: var(--blue);
+}
+.explorer > details > summary small {
+  font-weight: 450;
+  color: var(--muted);
+}
+.explorer > details > summary svg {
+  transition: rotate 0.25s var(--ease);
+}
+.explorer > details[open] > summary svg {
+  rotate: 45deg;
+}
+.explorer > details > :global(.wrap) {
+  width: 100%;
+  padding-block: clamp(24px, 4vw, 64px);
+  border-bottom: 0;
+}
+@media (max-width: 740px) {
+  .explorer > details > summary small {
+    font-size: 11px;
+  }
+  .betaNote {
+    font-size: 12px;
+  }
+}
+
+.explorer > details[open] > :global(.wrap) {
+  animation: explorer-reveal 0.38s var(--ease) both;
+}
+@keyframes explorer-reveal {
+  from {
+    opacity: 0.25;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stackLink {
+  flex: none;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.stack:has(.stackLink) {
+  gap: clamp(12px, 2.3vw, 34px);
+}
+@media (max-width: 740px) {
+  .stackLink {
+    align-self: center;
   }
 }

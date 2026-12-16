@@ -410,3 +410,56 @@
     gap: 0;
   }
 }
+
+.device {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 510px;
+  isolation: isolate;
+  padding-block: 16px;
+}
+.device .portrait {
+  position: absolute;
+  inset: auto 0;
+  width: 100%;
+  max-width: none;
+  opacity: 0.38;
+  pointer-events: none;
+  z-index: -1;
+}
+.phoneLink {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  align-items: center;
+  align-self: stretch;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  min-height: 82px;
+  padding: 9px 15px;
+  font-size: 23px;
+  color: var(--ink);
+  background: var(--panel);
+  font-weight: 580;
+}
+.phoneLink:hover {
+  border-color: var(--blue);
+}
+.workspaceBar {
+  overflow: hidden;
+  margin-bottom: 15px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.workspaceBar > div {
+  border-bottom: 0;
+}
+@media (max-width: 740px) {
+  .device {
+    min-height: 0;
+  }
+  .workspaceBar {
+    margin-top: 12px;
+  }
+}

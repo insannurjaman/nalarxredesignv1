@@ -1,0 +1,208 @@
+.pilot {
+  padding-block: clamp(52px, 6vw, 100px);
+}
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 14px 36px;
+  margin-bottom: clamp(24px, 3vw, 40px);
+}
+.heading h2 {
+  font-size: clamp(42px, 5.8vw, 86px);
+}
+.heading p {
+  max-width: 36ch;
+}
+.plan {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: clamp(20px, 4vw, 64px);
+  border-block: 1px solid var(--line);
+  padding-block: 18px;
+}
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  align-content: center;
+  gap: 5px;
+}
+.steps li {
+  position: relative;
+}
+.steps li:not(:first-child)::before {
+  position: absolute;
+  content: "";
+  inset: -14px auto auto 30px;
+  width: 1px;
+  height: 23px;
+  background: var(--line);
+  transition: background 0.28s;
+  pointer-events: none;
+}
+.steps li[data-reached="true"]::before {
+  background: var(--blue);
+}
+.steps button {
+  position: relative;
+  width: 100%;
+  justify-content: start;
+  text-align: start;
+  min-height: 54px;
+  gap: 11px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  padding-inline: 13px;
+  font-weight: 560;
+  color: var(--muted);
+}
+.steps button > svg {
+  margin-left: auto;
+  color: var(--ink);
+  opacity: 0;
+  transform: translateX(-5px);
+  transition:
+    opacity 0.24s,
+    transform 0.24s;
+}
+.steps button[aria-pressed="true"],
+.steps button:hover {
+  color: var(--ink);
+  border-color: var(--line);
+  background: var(--panel);
+}
+.steps button[aria-pressed="true"] > svg {
+  opacity: 1;
+  transform: translateX(0);
+}
+.marker {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--paper);
+  transition:
+    color 0.24s,
+    border-color 0.24s,
+    background 0.24s;
+}
+.steps button[aria-pressed="true"] .marker {
+  color: var(--blue);
+  background: var(--tint);
+  border-color: color-mix(in srgb, var(--blue) 34%, var(--line));
+}
+.detail {
+  min-width: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  align-items: start;
+  min-height: 224px;
+  padding: clamp(14px, 2.1vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--panel);
+}
+.detailHead {
+  font-size: 13px;
+  font-weight: 580;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.detailHead span {
+  color: var(--muted);
+  padding-inline: 3px;
+}
+.detailBody {
+  min-height: 105px;
+  padding-top: 13px;
+  animation: plan-in 0.36s var(--ease) both;
+}
+.detailBody > span {
+  color: var(--muted);
+  font-size: 13px;
+}
+.detailBody h3 {
+  font-size: clamp(21px, 2.1vw, 34px);
+  margin-block: 3px 5px;
+  line-height: 1.14;
+}
+.detailBody p {
+  font-size: 14px;
+}
+.detail :global(.textlink) {
+  justify-self: start;
+  font-size: 13px;
+  min-height: 44px;
+}
+.actions {
+  display: flex;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 20px;
+}
+.actions small {
+  color: var(--muted);
+  font-size: 13px;
+}
+@keyframes plan-in {
+  from {
+    opacity: 0.2;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (max-width: 740px) {
+  .heading {
+    flex-direction: column;
+    align-items: start;
+  }
+  .plan {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .steps button {
+    min-height: 48px;
+  }
+  .steps li:not(:first-child)::before {
+    height: 17px;
+    inset-block-start: -10px;
+  }
+  .detail {
+    min-height: 210px;
+  }
+}
+
+.detailHead {
+  padding-bottom: 0;
+}
+.detailHead > div {
+  padding-inline: 0;
+  border: 0;
+  background: transparent;
+}
+.detailActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+.nextStep {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding-inline: 11px;
+  font-size: 13px;
+  font-weight: 550;
+}
+.nextStep:hover {
+  border-color: var(--blue);
+}

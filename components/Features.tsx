@@ -1,9 +1,6 @@
-import { publicAsset } from "../lib/public-asset";
 import { useState, useEffect, useRef } from "react";
 import { Icon } from "./Icon";
-import ParticleArt from "./ParticleArt";
-import { agentInks } from "../lib/agentColors.mjs";
-import { plate } from "../lib/portraits";
+import { ProductPhone, WorkspaceFrame } from "./ProductPreview";
 import { Roll } from "./stage/Roll";
 import { Stream } from "./stage/Stream";
 import s from "./Features.module.css";
@@ -63,6 +60,24 @@ function Example({
     "Could you confirm when you’ll pay invoice #4812?",
     "Mohon konfirmasi jadwal pembayaran tagihan #4812.",
   );
+  const [open, setOpen] = useState(false);
+  const [source, chooseSource] = useState(1);
+  const brainSources = [
+    [
+      "HubSpot",
+      t("Customer account · PT Mitra Jaya", "Akun pelanggan · PT Mitra Jaya"),
+      t("Payment contact · Finance team", "Kontak pembayaran · Tim Keuangan"),
+    ],
+    ["Accurate", invoice, amount + " · " + days],
+    [
+      "WhatsApp",
+      t("Conversation with PT Mitra Jaya", "Percakapan dengan PT Mitra Jaya"),
+      t(
+        "Payment date awaiting confirmation",
+        "Tanggal pembayaran menunggu konfirmasi",
+      ),
+    ],
+  ];
   switch (index) {
     case 0:
       return (
@@ -76,6 +91,22 @@ function Example({
             <Icon name="shield" size={16} />
             {t("Draft awaiting approval", "Draf menunggu persetujuan")}
           </footer>
+          <button
+            type="button"
+            className={s.inspect}
+            aria-expanded={open}
+            aria-controls="feature-record"
+            onClick={() => setOpen(!open)}
+          >
+            {t("Review approval rules", "Cek aturan persetujuan")}{" "}
+            <Icon name="down" size={16} />
+          </button>
+          <p className={s.record} id="feature-record" hidden={!open}>
+            {t(
+              "The finance lead reviews this reminder before it can be sent.",
+              "Kepala keuangan meninjau pengingat ini sebelum dapat dikirim.",
+            )}
+          </p>
         </>
       );
     case 1: {
@@ -91,10 +122,19 @@ function Example({
           <p>
             <Stream text={answer} count={ready ? 50 : 0} />
           </p>
-          <footer>
-            <Icon name="file" size={16} />
-            Accurate · {invoice}
-          </footer>
+          <button
+            type="button"
+            className={s.inspect}
+            aria-controls="feature-record"
+            aria-expanded={open}
+            onClick={() => setOpen(!open)}
+          >
+            <Icon name="file" size={16} /> Accurate · {invoice}{" "}
+            <Icon name="down" size={16} />
+          </button>
+          <p className={s.record} id="feature-record" hidden={!open}>
+            {amount} · {days}
+          </p>
         </>
       );
     }
@@ -102,6 +142,10 @@ function Example({
       return (
         <>
           <header>{t("Overdue receivables", "Piutang jatuh tempo")}</header>
+          <div className={s.kpi}>
+            <span>{t("Total · 3 accounts", "Total · 3 pelanggan")}</span>
+            <strong>{t("Rp127 million", "Rp127 juta")}</strong>
+          </div>
           {["PT Mitra Jaya", "PT Buana", "PT Surya"].map((name, i) => (
             <div className={s.bar} key={name}>
               {name}
@@ -127,12 +171,36 @@ function Example({
             <Icon name="file" />
             Mitra Jaya.pdf
           </header>
-          <p className={s.quote}>
-            {t("Payment is due", "Pembayaran wajib dilakukan dalam")}{" "}
-            <mark>{t("within 30 days", "30 hari")}</mark>{" "}
-            {t("of the invoice date.", "sejak tanggal tagihan.")}
+          <p>
+            {t(
+              "Which payment terms apply to invoice #4812?",
+              "Apa ketentuan pembayaran untuk tagihan #4812?",
+            )}
           </p>
-          <footer>{t("Page 4 · Clause 6.2", "Halaman 4 · Pasal 6.2")}</footer>
+          <button
+            type="button"
+            className={s.inspect}
+            aria-controls="feature-record"
+            aria-expanded={open}
+            onClick={() => setOpen(!open)}
+          >
+            <Icon name="file" size={16} />{" "}
+            {t("Open page 4 · Clause 6.2", "Buka halaman 4 · Pasal 6.2")}{" "}
+            <Icon name="down" size={16} />
+          </button>
+          <div id="feature-record" className={s.document} hidden={!open}>
+            <small>
+              {t(
+                "Sample contract · Payment terms",
+                "Kontrak contoh · Ketentuan pembayaran",
+              )}
+            </small>
+            <p className={s.quote}>
+              {t("Payment is due", "Pembayaran wajib dilakukan dalam")}{" "}
+              <mark>{t("within 30 days", "30 hari")}</mark>{" "}
+              {t("of the invoice date.", "sejak tanggal tagihan.")}
+            </p>
+          </div>
         </>
       );
     case 4:
@@ -149,25 +217,23 @@ function Example({
             {t("Over 45 days late", "Terlambat lebih dari 45 hari")}
             <b>1</b>
           </div>
-          <footer>
-            {invoice} · {t("Review needed", "Perlu ditinjau")}
-          </footer>
-        </>
-      );
-    case 5:
-      return (
-        <>
-          <header>
-            <Icon name="shield" size={16} />
-            {t("Finance team", "Tim Keuangan")} · WhatsApp
-          </header>
-          <div className={s.bubble}>
-            {t("Has Mitra Jaya paid?", "Mitra Jaya sudah bayar?")}
-          </div>
-          <div className={s.answer}>
-            {t("Not yet.", "Belum.")} {invoice} · {amount}
-            <small>08:15</small>
-          </div>
+          <button
+            type="button"
+            className={s.inspect}
+            aria-controls="feature-record"
+            aria-expanded={open}
+            onClick={() => setOpen(!open)}
+          >
+            07:00 WIB · {t("View run result", "Lihat hasil pemeriksaan")}{" "}
+            <Icon name="down" size={16} />
+          </button>
+          <p className={s.record} id="feature-record" hidden={!open}>
+            {invoice} ·{" "}
+            {t(
+              "Reminder draft awaiting Finance",
+              "Draf pengingat menunggu tinjauan Keuangan",
+            )}
+          </p>
         </>
       );
     default:
@@ -177,14 +243,32 @@ function Example({
             <Icon name="branch" />
             PT Mitra Jaya · {invoice}
           </header>
-          <div className={s.sources}>
-            <span>HubSpot</span>
-            <span>Accurate</span>
-            <span>WhatsApp</span>
+          <div
+            className={s.sources}
+            role="group"
+            aria-label={t("Choose a data source", "Pilih sumber data")}
+          >
+            {brainSources.map(([name], i) => (
+              <button
+                key={name}
+                type="button"
+                aria-pressed={source === i}
+                aria-controls="brain-source"
+                onClick={() => chooseSource(i)}
+              >
+                {name}
+              </button>
+            ))}
           </div>
-          <footer>
-            {amount} · {days}
-          </footer>
+          <div
+            className={s.record}
+            id="brain-source"
+            key={source}
+            aria-live="polite"
+          >
+            <strong>{brainSources[source][1]}</strong>
+            <p>{brainSources[source][2]}</p>
+          </div>
         </>
       );
   }
@@ -216,8 +300,15 @@ export default function Features({
     return () => io.disconnect();
   }, []);
   const [name, en, indo] = features[index];
-  const form = index === 0 ? 1 : index === 6 ? 0 : index + 2;
-  const art = form < 3 ? form : form + agentInks.length;
+  const screens = [
+    t("Workspace · Approvals", "Workspace · Persetujuan"),
+    "Nalar Chat · Web",
+    t("Dashboard · Finance", "Dashboard · Keuangan"),
+    t("Documents · Contract viewer", "Dokumen · Penampil kontrak"),
+    t("Automations · Run history", "Otomasi · Riwayat eksekusi"),
+    "WhatsApp",
+    t("Brain · Connected records", "Brain · Data terhubung"),
+  ];
   const label = t("Explore features", "Jelajahi fitur");
   return (
     <section id="features" className={"wrap section " + s.section}>
@@ -272,23 +363,32 @@ export default function Features({
             </span>
             {t("Sample data", "Data contoh")}
           </div>
-          <div className={s.art}>
-            <ParticleArt
-              index={art}
-              dark={dark}
-              reduced={reduced}
-              mask={
-                "url(" +
-                (form < 3
-                  ? plate(form)
-                  : publicAsset(`/portraits/feature-${form}.webp`)) +
-                ")"
-              }
-            />
-          </div>
-          <div className={s.card} key={name} aria-live="polite">
-            <Example index={index} t={t} ready={seen || reduced} />
-          </div>
+          {index === 5 ? (
+            <div key={name} className={s.phoneScreen}>
+              <ProductPhone
+                title="Nalar"
+                channel="WhatsApp"
+                note={t("Sample data", "Data contoh")}
+                message={t("Has Mitra Jaya paid?", "Mitra Jaya sudah bayar?")}
+                reply={t(
+                  "Not yet. Invoice #4812 · Rp67 million",
+                  "Belum. Tagihan #4812 · Rp67 juta",
+                )}
+                source="Accurate · #4812"
+                dark={dark}
+              />
+            </div>
+          ) : (
+            <WorkspaceFrame
+              label={screens[index]}
+              detail={t("Sample data", "Data contoh")}
+              className={s.productWindow}
+            >
+              <div className={s.card} key={name}>
+                <Example index={index} t={t} ready={seen || reduced} />
+              </div>
+            </WorkspaceFrame>
+          )}
         </div>
       </div>
     </section>

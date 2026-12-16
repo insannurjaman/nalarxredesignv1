@@ -66,7 +66,6 @@
   box-shadow: 0 22px 60px -25px #13206143;
   overflow: hidden;
 }
-.top,
 .rows > div,
 .review div,
 .review strong,
@@ -75,18 +74,9 @@
   display: flex;
   align-items: center;
 }
-.top {
-  border-bottom: 1px solid var(--line);
-  font-size: 15px;
-  font-weight: 540;
-  gap: 10px;
-  padding: 18px 5%;
-}
-.top span,
 .rows b {
   margin-left: auto;
 }
-.top span,
 .rows span,
 .source {
   color: var(--muted);
@@ -207,12 +197,6 @@
   .inside {
     min-height: 335px;
   }
-  .top {
-    font-size: 14px;
-  }
-  .top span {
-    font-size: 11px;
-  }
   .rows > div {
     font-size: 13px;
   }
@@ -243,5 +227,31 @@
   .navigation {
     font-size: 13px;
     margin-right: 0;
+  }
+}
+
+.metric {
+  display: grid;
+  gap: 3px;
+  margin-bottom: 16px;
+  padding: 2px 0 12px;
+  border-bottom: 1px solid var(--line);
+  animation: dashboard-insight 0.42s var(--ease) both;
+}
+.metric span {
+  color: var(--muted);
+  font-size: 13px;
+}
+.metric strong {
+  color: var(--ink);
+  font-size: clamp(24px, 3vw, 42px);
+  letter-spacing: -0.05em;
+  font-weight: 530;
+  line-height: 1.15;
+}
+@keyframes dashboard-insight {
+  from {
+    opacity: 0.4;
+    translate: 0 6px;
   }
 }

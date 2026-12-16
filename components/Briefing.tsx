@@ -1,4 +1,4 @@
-import { publicAsset } from "../lib/public-asset";
+import { WorkspaceBar } from "./ProductPreview";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "./Icon";
 import { Stream } from "./stage/Stream";
@@ -168,12 +168,28 @@ export default function Briefing({
         </div>
         <div className={s.stage}>
           <div className={s.example}>
-            <div className={s.top}>
-              <img alt="" src={publicAsset("/brand/mark.svg")} width="20" height="20" />
-              {t("Morning briefing", "Ringkasan pagi")}
-              <span className="mono">08:15 WIB</span>
-            </div>
+            <WorkspaceBar
+              label={t(
+                "Dashboard · Morning briefing",
+                "Dashboard · Ringkasan pagi",
+              )}
+              detail="08:15 WIB"
+            />
             <div className={s.inside} ref={content} aria-live="polite">
+              <div className={s.metric} key={step}>
+                <span>{steps[step][0]}</span>
+                <strong>
+                  {
+                    [
+                      t("Rp4.8 billion", "Rp4,8 miliar"),
+                      t("2 overdue", "2 tagihan"),
+                      t("4 days in Bekasi", "Bekasi · 4 hari"),
+                      t("3 drafts", "3 draf"),
+                      t("120 units", "120 unit"),
+                    ][step]
+                  }
+                </strong>
+              </div>
               <div className={s.question}>{steps[step][1]}</div>
               <div className={s.message}>
                 <Stream text={answer} count={count} />

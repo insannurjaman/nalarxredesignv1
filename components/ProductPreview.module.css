@@ -1,0 +1,162 @@
+.appBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px 14px;
+  flex-wrap: wrap;
+  min-height: 41px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+  padding: 8px clamp(12px, 2vw, 20px);
+}
+.appName {
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 610;
+}
+.appName > span {
+  min-width: 0;
+}
+.appDetail {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 470;
+}
+.workspace {
+  --ss-canvas: var(--panel);
+  --ss-line: var(--line);
+  --ss-chrome: var(--faint);
+  --ss-text-strong: var(--ink);
+  --ss-text-faint: var(--muted);
+  --ss-radius-window: 12px;
+  --ss-shadow-window: 0 16px 40px -27px #10173456;
+  min-width: 0;
+  width: 100%;
+  border: 1px solid var(--line);
+}
+.workspace :global(.ss-window__title) {
+  margin-right: 0;
+  text-align: left;
+  padding-inline: 5px;
+}
+.workspace :global(.ss-window__dot) {
+  background: var(--line);
+  box-shadow: none;
+}
+.workspace :global(.ss-window__body) {
+  min-width: 0;
+}
+.phone {
+  --phone-thread: color-mix(in srgb, var(--blue) 7%, var(--paper));
+  --phone-bubble: color-mix(in srgb, var(--blue) 13%, var(--panel));
+  color: var(--ink);
+  margin-inline: auto;
+  box-shadow: 0 19px 43px #10173424;
+}
+.phone[data-dark] {
+  --phone-thread: color-mix(in srgb, var(--blue) 10%, var(--paper));
+}
+.phone[data-channel="whatsapp"] {
+  --phone-thread: color-mix(in srgb, #238869 8%, var(--paper));
+  --phone-bubble: color-mix(in srgb, #3eab78 18%, var(--panel));
+  --channel-ink: #236551;
+}
+.phone[data-dark][data-channel="whatsapp"] {
+  --channel-ink: #8ce3b8;
+}
+.phone[data-channel="whatsapp"] .chatHeader div span {
+  color: var(--channel-ink);
+}
+.mobileApp {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+  font-size: 25px;
+  line-height: 1.34;
+}
+.chatHeader {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-height: 83px;
+  padding: 13px 23px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  flex: none;
+  background: var(--faint);
+}
+.chatHeader strong {
+  font-weight: 620;
+  font-size: 28px;
+  display: block;
+  line-height: 1.16;
+}
+.chatHeader div span {
+  color: var(--muted);
+  font-size: 20px;
+  display: block;
+}
+.thread {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: 23px 21px 46px;
+}
+.notice {
+  color: var(--muted);
+  align-self: center;
+  font-size: 19px;
+}
+.message,
+.reply {
+  padding: 16px 19px;
+  max-width: 94%;
+  color: var(--ink);
+  animation: bubble-arrive 0.4s var(--ease) both;
+}
+.message {
+  align-self: flex-end;
+  border-radius: 21px 21px 6px 21px;
+  background: var(--phone-bubble);
+}
+.reply {
+  border-radius: 21px 21px 21px 6px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  animation-delay: 0.14s;
+}
+.source {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin-top: 13px;
+  color: var(--muted);
+  font-size: 19px;
+}
+@keyframes bubble-arrive {
+  from {
+    opacity: 0.35;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

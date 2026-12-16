@@ -1,6 +1,7 @@
 import { publicAsset } from "../lib/public-asset";
 import { useState } from "react";
 import { Icon } from "./Icon";
+import { WorkspaceFrame } from "./ProductPreview";
 import VaultProtect from "./VaultProtect";
 import s from "./Sections.module.css";
 const base = "https://nalarx.com";
@@ -64,6 +65,55 @@ export default function Sections({
         "Ubah alarm lokasi menjadi tiket kerja beserta riwayat layanan untuk tim lapangan.",
       ),
     ],
+  ];
+  const industryOutput = [
+    [
+      "Odoo · Inventory",
+      "Gudang Bekasi · SKU-A14",
+      t("Restock draft · 120 units", "Draf pengisian · 120 unit"),
+    ],
+    [
+      "Shopee · Tokopedia · POS",
+      t("Weekly sales reconciliation", "Rekonsiliasi penjualan mingguan"),
+      t("Returns matched to orders", "Retur dicocokkan dengan pesanan"),
+    ],
+    [
+      t("Credit records", "Catatan kredit"),
+      t("Applicant review · CR-104", "Tinjauan pemohon · CR-104"),
+      t(
+        "Repayment history ready for review",
+        "Riwayat pembayaran siap ditinjau",
+      ),
+    ],
+    [
+      t("Harvest log · Fleet schedule", "Log panen · Jadwal armada"),
+      t("Mill delivery · Truck 12", "Pengiriman ke pabrik · Truk 12"),
+      t("Schedule mismatch flagged", "Selisih jadwal terdeteksi"),
+    ],
+    [
+      t("Dispatch log", "Log pengangkutan"),
+      t("Shift B · Haul cycle", "Sif B · Siklus angkut"),
+      t(
+        "Delay flagged for operations lead",
+        "Keterlambatan ditandai untuk kepala operasional",
+      ),
+    ],
+    [
+      t("Site alarm · Ticket history", "Alarm situs · Riwayat tiket"),
+      t("Site JKT-12 · Field ticket", "Lokasi JKT-12 · Tiket lapangan"),
+      t("Draft ready for dispatch", "Draf siap diteruskan ke tim lapangan"),
+    ],
+  ][sector];
+  const faqLinks = [
+    ["#pilot", t("See the pilot", "Lihat rencana pilot")],
+    ["#pilot", t("See the setup stages", "Lihat tahap penyiapan")],
+    ["#use-cases", t("See a WhatsApp example", "Lihat contoh WhatsApp")],
+    [
+      "#enterprise",
+      t("See Vault access controls", "Lihat kontrol akses Vault"),
+    ],
+    ["#pilot", t("Plan a first workflow", "Lihat rencana alur kerja")],
+    [base + "/beta", t("Join the beta waitlist", "Daftar akses beta")],
   ];
   const faq = [
     [
@@ -132,13 +182,29 @@ export default function Sections({
           </a>
         </div>
         <div className={"grid " + s.industries}>
-          <div className={s.photo}>
-            <img
-              key={sector}
-              src={publicAsset(`/industry/${sectors[sector][0]}.jpg`)}
-              fetchPriority="low"
-              alt={sectors[sector][1]}
-            />
+          <div className={s.industryScene}>
+            <div className={s.photo}>
+              <img
+                key={sector}
+                src={publicAsset(`/industry/${sectors[sector][0]}.jpg`)}
+                fetchPriority="low"
+                alt={sectors[sector][1]}
+              />
+            </div>
+            <WorkspaceFrame
+              className={s.industryWindow}
+              label={t("Workspace · Activity", "Workspace · Aktivitas")}
+              detail={t("Sample data", "Data contoh")}
+            >
+              <div className={s.industryRecord} key={sector} aria-live="polite">
+                <Icon name="file" size={18} />
+                <div>
+                  <small>{industryOutput[0]}</small>
+                  <strong>{industryOutput[1]}</strong>
+                  <p>{industryOutput[2]}</p>
+                </div>
+              </div>
+            </WorkspaceFrame>
           </div>
           <div>
             {sectors.map(([, name, description], i) => (
@@ -174,15 +240,7 @@ export default function Sections({
                 <Icon name="plus" size={21} />
               </summary>
               <p>
-                {a}
-                {i === 5 && (
-                  <>
-                    {" "}
-                    <a href={base + "/beta"}>
-                      {t("Join the waitlist", "Daftar antrean")}
-                    </a>
-                  </>
-                )}
+                {a} <a href={faqLinks[i][0]}>{faqLinks[i][1]}</a>
               </p>
             </details>
           ))}

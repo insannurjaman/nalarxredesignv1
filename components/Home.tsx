@@ -2,7 +2,9 @@
 import { publicAsset } from "../lib/public-asset";
 import Features from "./Features";
 import Workers from "./Workers";
-import { agents } from "./agents";
+import BusinessCases from "./BusinessCases";
+import PilotPlan from "./PilotPlan";
+import { businessCases } from "../lib/business-cases";
 
 import { useState, useEffect, useRef } from "react";
 import { Icon } from "./Icon";
@@ -18,12 +20,11 @@ export default function Home() {
     [dark, setDark] = useState(false),
     [menu, open] = useState(""),
     [reduced, reduce] = useState(true);
-  const modal = useRef<HTMLDialogElement>(null);
   const head = useRef<HTMLElement>(null);
+  const [selectedCase, selectCase] = useState(0);
   const [cue, startStory] = useState<{ step: number; play: boolean } | null>(
     null,
   );
-  const [workflow, choose] = useState(0);
   const t = (en: string, bahasa: string) => (id ? bahasa : en);
   useEffect(() => {
     const m = matchMedia("(prefers-reduced-motion: reduce)");
@@ -48,11 +49,22 @@ export default function Home() {
         open("");
       }
     };
+    const revealHash = () => {
+      const target = document.getElementById(window.location.hash.slice(1));
+      const disclosure = target?.closest("details[data-explorer]");
+      if (disclosure instanceof HTMLDetailsElement && !disclosure.open) {
+        disclosure.open = true;
+        target?.scrollIntoView({ block: "start" });
+      }
+    };
+    revealHash();
+    window.addEventListener("hashchange", revealHash);
     document.addEventListener("pointerdown", close);
     document.addEventListener("focusin", close);
     document.addEventListener("keydown", escape);
     return () => {
       m.removeEventListener("change", update);
+      window.removeEventListener("hashchange", revealHash);
       document.removeEventListener("pointerdown", close);
       document.removeEventListener("focusin", close);
       document.removeEventListener("keydown", escape);
@@ -75,12 +87,7 @@ export default function Home() {
       localStorage.setItem("nalar-theme", value);
     } catch {}
   };
-  const demo = t("Request a demo", "Minta demo");
-  const launch = (i = 0) => {
-    choose(i);
-    open("");
-    modal.current?.showModal();
-  };
+  const betaUrl = site + "/beta";
   const logo = (
     <a
       href="#home"
@@ -92,10 +99,10 @@ export default function Home() {
     </a>
   );
   const cta = (
-    <button className="primary" onClick={() => launch()}>
-      {demo}
+    <a className="primary" href={betaUrl}>
+      {t("Join the beta waitlist", "Daftar akses beta")}
       <Icon name="out" size={16} />
-    </button>
+    </a>
   );
   const product = [
     ["Brain, Workers & Vault", "#how-it-works"],
@@ -106,7 +113,7 @@ export default function Home() {
     [t("Platform overview", "Platform"), site + "/platform"],
   ];
   const links = [
-    [t("Use cases", "Studi kasus"), "#industries"],
+    [t("Use cases", "Skenario bisnis"), "#use-cases"],
     [t("Security", "Keamanan"), "#enterprise"],
     ["FAQ", "#faq"],
   ];
@@ -115,7 +122,19 @@ export default function Home() {
     [t("Business cases", "Contoh penerapan"), site + "/case"],
   ];
   const navlink = ([name, url]: string[]) => (
-    <a key={url} href={url} onClick={() => open("")}>
+    <a
+      key={url}
+      href={url}
+      onClick={() => {
+        if (url.startsWith("#")) {
+          const details = document
+            .getElementById(url.slice(1))
+            ?.closest("details[data-explorer]");
+          if (details instanceof HTMLDetailsElement) details.open = true;
+        }
+        open("");
+      }}
+    >
       {name}
       {url.startsWith("https") && <Icon name="out" size={14} />}
     </a>
@@ -132,17 +151,6 @@ export default function Home() {
       {menu === key && <div className={s.pop}>{list.map(navlink)}</div>}
     </div>
   );
-  const topics = [
-    t("Executive briefing", "Ringkasan direksi"),
-    ...agents.map((agent) => agent.name[id ? 1 : 0]),
-  ];
-  const promises = [
-    t(
-      "Review sales, receivables and stock in one morning briefing.",
-      "Lihat penjualan, tagihan, dan stok dalam satu ringkasan.",
-    ),
-    ...agents.map((agent) => agent.job[id ? 1 : 0]),
-  ];
   return (
     <div id="home">
       <a href="#main-content" className={s.skip}>
@@ -224,6 +232,12 @@ export default function Home() {
                 {t("See agents in action", "Lihat agen bekerja")}
               </a>
             </div>
+            <small className={s.betaNote}>
+              {t(
+                "The Nalar team reviews your request and follows up about your first use case.",
+                "Tim Nalar akan meninjau pendaftaran dan menghubungi Anda untuk membahas kebutuhan pertama.",
+              )}
+            </small>
           </div>
           <ul className={s.trust}>
             <li>
@@ -249,6 +263,13 @@ export default function Home() {
             reduced={reduced}
           />
         </section>
+        <BusinessCases
+          id={id}
+          dark={dark}
+          reduced={reduced}
+          selected={selectedCase}
+          onSelect={selectCase}
+        />
         <Platform cue={cue} id={id} reduced={reduced} />
         <div className={s.integrations}>
           <div className={"wrap " + s.stack}>
@@ -274,23 +295,63 @@ export default function Home() {
                 />
               ))}
             </div>
+            <a
+              className={"textlink " + s.stackLink}
+              href="#how-it-works"
+              onClick={() => startStory({ step: 0, play: false })}
+            >
+              {t("See how data flows", "Lihat alur data")}{" "}
+              <Icon name="arrow" size={15} />
+            </a>
           </div>
         </div>
         <Briefing id={id} reduced={reduced} />
-        <AskAnything id={id} dark={dark} reduced={reduced} />
-        <Workers id={id} dark={dark} reduced={reduced} launch={launch} />
-        <Features id={id} dark={dark} reduced={reduced} />
+        <section
+          className={"wrap " + s.explorer}
+          aria-labelledby="explorer-title"
+        >
+          <h2 id="explorer-title">
+            {t("Explore", "Jelajahi")} <em>Nalar.</em>
+          </h2>
+          {[
+            [
+              t("Ask about your company", "Tanya soal perusahaan Anda"),
+              t("Answers with sources", "Jawaban dengan sumber"),
+              <AskAnything id={id} dark={dark} reduced={reduced} />,
+            ],
+            [
+              t("Meet the Workers", "Kenali Workers"),
+              t("12 agents", "12 agen"),
+              <Workers
+                id={id}
+                dark={dark}
+                reduced={reduced}
+                betaUrl={betaUrl}
+              />,
+            ],
+            [
+              t("Explore product features", "Jelajahi fitur produk"),
+              t("7 product views", "7 fitur produk"),
+              <Features id={id} dark={dark} reduced={reduced} />,
+            ],
+          ].map(([title, label, demo], i) => (
+            <details key={i} data-explorer>
+              <summary>
+                <span>{title}</span>
+                <small>{label}</small>
+                <Icon name="plus" size={21} />
+              </summary>
+              {demo}
+            </details>
+          ))}
+        </section>
         <Sections id={id} dark={dark} reduced={reduced} />
       </main>
       <footer className={s.footer}>
         <div className="wrap">
-          <div className={s.end}>
-            <h2>
-              {t("Start with", "Mulai dari")}{" "}
-              <em>{t("one team.", "satu tim.")}</em>
-            </h2>
+          <PilotPlan id={id} example={businessCases[selectedCase]}>
             {cta}
-          </div>
+          </PilotPlan>
           <div className={s.footnav}>
             {logo}
             <div id="journal">
@@ -311,52 +372,6 @@ export default function Home() {
           </div>
         </div>
       </footer>
-      <dialog
-        ref={modal}
-        aria-labelledby="dialog-title"
-        className={s.modal}
-        onClick={(e) => {
-          if (e.target === modal.current) modal.current.close();
-        }}
-      >
-        <div>
-          <button
-            className={s.close}
-            aria-label={t("Close", "Tutup")}
-            onClick={() => modal.current?.close()}
-          >
-            <Icon name="close" size={22} />
-          </button>
-          <h2 id="dialog-title">{demo}</h2>
-          <p>
-            {t(
-              "Nalar is in closed beta. Choose a workflow to preview what a demo could cover.",
-              "Nalar dalam tahap beta tertutup. Pilih alur kerja untuk melihat gambaran demo.",
-            )}
-          </p>
-          <label>
-            {t("Your workflow", "Alur kerja Anda")}
-            <select value={workflow} onChange={(e) => choose(+e.target.value)}>
-              {topics.map((name, i) => (
-                <option key={name} value={i}>
-                  {name}
-                </option>
-              ))}
-            </select>
-          </label>
-          <p aria-live="polite">{promises[workflow]}</p>
-          <a href={site + "/beta"} className="primary">
-            {t("Join the waitlist", "Daftar antrean")}
-            <Icon name="out" />
-          </a>
-          <small>
-            {t(
-              "Preview only. Continue to nalarx.com to sign up.",
-              "Hanya pratinjau. Lanjut ke nalarx.com untuk mendaftar.",
-            )}
-          </small>
-        </div>
-      </dialog>
     </div>
   );
 }

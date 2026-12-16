@@ -11,18 +11,19 @@ const palette = (i: number) =>
   }) as CSSProperties;
 import ParticleArt from "./ParticleArt";
 import { Icon } from "./Icon";
+import { ProductPhone, WorkspaceBar } from "./ProductPreview";
 import s from "./Workers.module.css";
 
 type Props = {
   id: boolean;
   dark: boolean;
   reduced: boolean;
-  launch: (i: number) => void;
+  betaUrl: string;
 };
 const mask = (i: number, small = false) => ({
   maskImage: `url(${publicAsset(`/portraits/agent-${i}${small ? "-small" : ""}.webp`)})`,
 });
-export default function Workers({ id, dark, reduced, launch }: Props) {
+export default function Workers({ id, dark, reduced, betaUrl }: Props) {
   const [index, pick] = useState(0);
   const agent = agents[index],
     l = id ? 1 : 0;
@@ -68,15 +69,45 @@ export default function Workers({ id, dark, reduced, launch }: Props) {
         ))}
       </div>
       <div id="worker-example" className={s.example} style={palette(index)}>
-        <div className={s.portrait}>
-          <ParticleArt
-            index={index + 3}
+        <div className={s.device}>
+          <div className={s.portrait} aria-hidden>
+            <ParticleArt
+              index={index + 3}
+              dark={dark}
+              reduced={reduced}
+              mask={mask(index).maskImage}
+            />
+          </div>
+          <ProductPhone
+            title={id ? "Agen " + agent.name[l] : agent.name[l] + " agent"}
+            channel="WhatsApp"
+            note={id ? "Data contoh" : "Sample data"}
+            message={agent.question[l]}
+            reply={agent.reply[l]}
             dark={dark}
-            reduced={reduced}
-            mask={mask(index).maskImage}
+            width={240}
+            footer={
+              <a href="#worker-record" className={s.phoneLink}>
+                {id ? "Lihat di workspace" : "Open in workspace"}{" "}
+                <Icon name="arrow" size={23} />
+              </a>
+            }
           />
         </div>
-        <div className={s.content} aria-live="polite" aria-atomic="true">
+        <div
+          id="worker-record"
+          className={s.content}
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          <div className={s.workspaceBar}>
+            <WorkspaceBar
+              label={
+                id ? "Workspace · Hasil agen" : "Workspace · Agent results"
+              }
+              detail={id ? "Data contoh" : "Sample data"}
+            />
+          </div>
           <div className={s.name}>
             <span>
               {id ? "Agen " + agent.name[l] : agent.name[l] + " agent"}
@@ -84,10 +115,10 @@ export default function Workers({ id, dark, reduced, launch }: Props) {
             <small>{id ? "Data contoh" : "Sample data"}</small>
           </div>
           <AgentStory key={index + "-" + l} index={index} id={id} />
-          <button className="textlink" onClick={() => launch(index + 1)}>
-            {id ? "Minta demo" : "Request a demo"}
+          <a className="textlink" href={betaUrl}>
+            {id ? "Daftar akses beta" : "Join the beta waitlist"}
             <Icon name="out" size={16} />
-          </button>
+          </a>
         </div>
       </div>
     </section>

@@ -76,31 +76,6 @@
   font-size: 13px;
   color: var(--muted);
 }
-.art {
-  position: relative;
-  margin-block: auto;
-  width: min(85%, 425px);
-  aspect-ratio: 140/124;
-  margin-bottom: -26px;
-}
-.art canvas,
-.art i {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.art i {
-  background: var(--art);
-  mask-size: contain;
-  mask-repeat: no-repeat;
-}
-.stage[data-orange="true"] .art i {
-  background: var(--orange);
-}
-.art canvas[data-active] + i {
-  visibility: hidden;
-}
 .card {
   position: relative;
   background: var(--panel);
@@ -180,32 +155,10 @@
 }
 .sources {
   justify-content: space-between;
+  flex-wrap: wrap;
   padding: 16px 0 5px;
   background: linear-gradient(var(--line), var(--line)) center 60%/100% 1px
     no-repeat;
-}
-.sources span {
-  background: var(--tint);
-  padding: 7px 9px;
-  font-size: 14px;
-  border-radius: 6px;
-}
-.bubble,
-.answer {
-  background: var(--tint);
-  border-radius: 12px 12px 2px 12px;
-  padding: 10px 14px;
-  width: fit-content;
-  margin-left: auto;
-}
-.answer {
-  background: var(--faint);
-  margin: 10px 0 0;
-  border-radius: 12px 12px 12px 2px;
-}
-.answer small {
-  color: var(--muted);
-  margin-left: 8px;
 }
 .stage[data-ready="true"] .card > * {
   animation: reveal 0.48s var(--ease) both;
@@ -256,16 +209,8 @@
     margin-left: 25px;
     font-size: 15px;
   }
-  .art {
-    width: 100%;
-    margin-bottom: 0;
-  }
   .card {
     padding: 16px;
-  }
-  .sources span {
-    font-size: 12px;
-    padding: 6px;
   }
 }
 @media (max-width: 760px) {
@@ -296,10 +241,6 @@
     min-height: 450px;
     padding: 44px 14px 14px;
   }
-  .art {
-    width: min(92%, 300px);
-    margin-bottom: -15px;
-  }
   .meta {
     top: 14px;
   }
@@ -323,10 +264,6 @@
   .sources {
     gap: 4px;
   }
-  .sources span {
-    font-size: 11px;
-    padding: 6px 4px;
-  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -336,13 +273,90 @@
   .stage .card > * {
     will-change: transform;
   }
-  .art canvas,
-  .art i {
-    transition: opacity 0.4s ease;
+}
+
+.stage {
+  justify-content: center;
+  min-height: 440px;
+  padding: 54px 6% 24px;
+}
+.phoneScreen {
+  animation: reveal 0.4s var(--ease) both;
+}
+.card {
+  box-shadow: none;
+  border-radius: 0;
+  padding: clamp(14px, 2vw, 25px);
+}
+.productWindow:focus-within {
+  border-color: color-mix(in srgb, var(--blue) 36%, var(--line));
+}
+.inspect,
+.sources button {
+  min-height: 44px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  text-align: left;
+  justify-content: flex-start;
+  font-size: 13px;
+  margin-top: 13px;
+  background: var(--panel);
+}
+.sources button {
+  margin-top: 0;
+}
+.inspect:hover,
+.sources button[aria-pressed="true"],
+.sources button:hover {
+  color: var(--blue);
+  border-color: var(--blue);
+}
+.inspect svg:last-child {
+  transition: rotate 0.27s var(--ease);
+}
+.inspect[aria-expanded="true"] svg:last-child {
+  rotate: 180deg;
+}
+.card .record,
+.card .document {
+  padding: 12px;
+  margin-top: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--faint);
+  animation: reveal 0.33s var(--ease);
+  font-size: 14px;
+}
+.card .document small {
+  color: var(--muted);
+}
+.card .document p,
+.card .record p {
+  font-size: 14px;
+  margin-top: 6px;
+}
+.kpi {
+  display: grid;
+  margin: 0 0 16px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+.kpi span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.kpi strong {
+  font-size: clamp(25px, 3vw, 40px);
+  font-weight: 520;
+  letter-spacing: -0.05em;
+}
+@media (max-width: 740px) {
+  .stage {
+    min-height: 290px;
+    padding: 44px 9px 13px;
   }
-  .art canvas:not([data-active]),
-  .art canvas[data-active] + i {
-    opacity: 0;
-    visibility: visible;
+  .productWindow {
+    font-size: 13px;
   }
 }

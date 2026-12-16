@@ -45,3 +45,9 @@ The first desktop rehearsal flagged mismatched gutters. We matched the three car
 The first rehearsal showed uneven margins on the compact card. We widened the mobile illustration area, aligned the chart with the chat margins and kept the selectors visible during the reset. The production rehearsal passed Stageshow's layout gates at 390 and 1440 CSS pixels. Each contact sheet covered 22 moments, including the reset. Sampling was inconclusive for continuous frame timing, with gaps up to 35.3 ms on mobile and 150.1 ms on desktop. The tools also flagged the typed letters and footer bounds. Review of the rendered frames showed the intended typing and separate footer text.
 
 Chrome tests checked automatic progression and restart, reduced motion, WebGL fallback, both languages and themes, and nine viewport widths. No physical phone or screen-reader session was involved.
+
+## Vault access preview
+
+The Stageshow payout-flow sequence informed the single on-entry request, shield scan, decision and audit confirmation. Selecting another team reruns the check. Reduced motion shows the result immediately. The workspace uses the existing Window component and Nalar portraits.
+
+Checked Chrome at 320, 390, 920 and 1440 CSS pixels. Stageshow's 390 and 1440 recordings flagged the shared phone styles, window border and sampling gaps. Its injected verification attribute also caused a hydration warning during capture. Icon dimensions were adjusted after review. No physical device or continuous frame-rate verification.

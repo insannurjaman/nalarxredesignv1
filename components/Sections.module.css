@@ -206,3 +206,68 @@
 .sector p {
   animation: arrive 0.34s var(--ease);
 }
+
+.industryScene {
+  grid-column: 1/7;
+  min-width: 0;
+  display: grid;
+  align-items: end;
+}
+.industryScene > .photo,
+.industryScene > .industryWindow {
+  grid-area: 1 / 1;
+}
+.industryScene > .photo {
+  min-height: 365px;
+}
+.industryScene > .industryWindow {
+  position: relative;
+  z-index: 2;
+  width: min(94%, 410px);
+  justify-self: end;
+  margin: 0 3% 14px 0;
+}
+.industryRecord {
+  display: grid;
+  align-items: start;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px;
+  padding: 13px;
+  animation: arrive 0.4s var(--ease);
+}
+.industryRecord strong,
+.industryRecord small {
+  display: block;
+}
+.industryRecord strong {
+  font-size: 16px;
+  font-weight: 590;
+}
+.industryRecord small,
+.industryRecord p {
+  font-size: 13px;
+  color: var(--muted);
+}
+.industryRecord svg {
+  color: var(--blue);
+  margin-top: 3px;
+}
+@media (max-width: 1000px) {
+  .industryScene {
+    grid-column: 1/5;
+  }
+}
+@media (max-width: 740px) {
+  .industryScene {
+    grid-column: 1 / -1;
+    margin-bottom: 22px;
+  }
+  .industryScene > .photo {
+    min-height: 266px;
+    min-width: 0;
+    width: 100%;
+    aspect-ratio: auto;
+    height: 100%;
+    margin: 0;
+  }
+}
