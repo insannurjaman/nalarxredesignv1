@@ -1,4 +1,5 @@
 "use client";
+import { publicAsset } from "../lib/public-asset";
 import Features from "./Features";
 import Workers from "./Workers";
 import { agents } from "./agents";
@@ -269,7 +270,7 @@ export default function Home() {
                   height="34"
                   alt={name}
                   key={name}
-                  src={"/brand/" + name.toLowerCase() + ".svg"}
+                  src={publicAsset(`/brand/${name.toLowerCase()}.svg`)}
                 />
               ))}
             </div>

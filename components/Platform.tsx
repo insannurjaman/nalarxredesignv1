@@ -1,3 +1,4 @@
+import { publicAsset } from "../lib/public-asset";
 import { useEffect, useRef, useState } from "react";
 import { Roll } from "./stage/Roll";
 import { Icon } from "./Icon";
@@ -137,7 +138,7 @@ export default function Platform({ id, reduced, cue }: Props) {
       <div className={"wrap " + s.layout} id="how-it-works">
         <div className={s.copy}>
           <div className={s.eyebrow}>
-            <img src="/brand/mark.svg" width="16" height="16" alt="" />
+            <img src={publicAsset("/brand/mark.svg")} width="16" height="16" alt="" />
             {t("Nalar in action", "Cara kerja Nalar")}
           </div>
           <h2>

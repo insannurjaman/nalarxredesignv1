@@ -1,3 +1,4 @@
+import { publicAsset } from "../lib/public-asset";
 import { useEffect, useRef, useState } from "react";
 import { plate, products } from "../lib/portraits";
 import { Icon } from "./Icon";
@@ -237,7 +238,7 @@ export default function Artwork({ id, dark, reduced, onChoose }: Props) {
                       alt=""
                       width="52"
                       height="28"
-                      src={"/brand/" + brand + ".svg"}
+                      src={publicAsset(`/brand/${brand}.svg`)}
                     />
                   </span>
                 ))

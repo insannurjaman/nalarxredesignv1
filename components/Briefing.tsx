@@ -1,3 +1,4 @@
+import { publicAsset } from "../lib/public-asset";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "./Icon";
 import { Stream } from "./stage/Stream";
@@ -168,7 +169,7 @@ export default function Briefing({
         <div className={s.stage}>
           <div className={s.example}>
             <div className={s.top}>
-              <img alt="" src="/brand/mark.svg" width="20" height="20" />
+              <img alt="" src={publicAsset("/brand/mark.svg")} width="20" height="20" />
               {t("Morning briefing", "Ringkasan pagi")}
               <span className="mono">08:15 WIB</span>
             </div>

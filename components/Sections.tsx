@@ -1,3 +1,4 @@
+import { publicAsset } from "../lib/public-asset";
 import { useState } from "react";
 import { Icon } from "./Icon";
 import VaultProtect from "./VaultProtect";
@@ -134,7 +135,7 @@ export default function Sections({
           <div className={s.photo}>
             <img
               key={sector}
-              src={"/industry/" + sectors[sector][0] + ".jpg"}
+              src={publicAsset(`/industry/${sectors[sector][0]}.jpg`)}
               fetchPriority="low"
               alt={sectors[sector][1]}
             />

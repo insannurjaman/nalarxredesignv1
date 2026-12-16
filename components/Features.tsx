@@ -1,3 +1,4 @@
+import { publicAsset } from "../lib/public-asset";
 import { useState, useEffect, useRef } from "react";
 import { Icon } from "./Icon";
 import ParticleArt from "./ParticleArt";
@@ -280,7 +281,7 @@ export default function Features({
                 "url(" +
                 (form < 3
                   ? plate(form)
-                  : "/portraits/feature-" + form + ".webp") +
+                  : publicAsset(`/portraits/feature-${form}.webp`)) +
                 ")"
               }
             />

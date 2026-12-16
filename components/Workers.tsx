@@ -1,3 +1,4 @@
+import { publicAsset } from "../lib/public-asset";
 import { useState } from "react";
 import { AgentStory } from "./AgentStory";
 import { agents } from "./agents";
@@ -19,7 +20,7 @@ type Props = {
   launch: (i: number) => void;
 };
 const mask = (i: number, small = false) => ({
-  maskImage: "url(/portraits/agent-" + i + (small ? "-small" : "") + ".webp)",
+  maskImage: `url(${publicAsset(`/portraits/agent-${i}${small ? "-small" : ""}.webp`)})`,
 });
 export default function Workers({ id, dark, reduced, launch }: Props) {
   const [index, pick] = useState(0);

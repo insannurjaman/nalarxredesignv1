@@ -17,12 +17,12 @@
 }
 .logo span {
   display: block;
-  background: url("/brand/nalar-black.svg") center/contain no-repeat;
+  background: url("../public/brand/nalar-black.svg") center/contain no-repeat;
   width: 116px;
   height: 30px;
 }
 :global([data-theme="dark"]) .logo span {
-  background-image: url("/brand/nalar.svg");
+  background-image: url("../public/brand/nalar.svg");
 }
 .header {
   position: relative;
