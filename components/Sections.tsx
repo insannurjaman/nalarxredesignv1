@@ -130,7 +130,7 @@ export default function Sections({
             <WorkspaceFrame
               className={s.industryWindow}
               label={t("Workspace · Activity", "Workspace · Aktivitas")}
-              detail={t("Pilot data example", "Contoh data pilot")}
+              detail={t("Sample data", "Data contoh")}
             >
               <div className={s.industryRecord} key={sector} aria-live="polite">
                 <Icon name="file" size={18} />
@@ -233,83 +233,25 @@ export function FAQ({ id }: { id: boolean }) {
     ],
   ];
   return (
-    <>
-      <section className="section wrap" id="industries">
-        <div className={s.row}>
-          <h2>
-            {t("Nalar in", "Nalar di")}{" "}
-            <em>{t("your industry.", "industri Anda.")}</em>
-          </h2>
-          <a className="textlink" href={base + "/case"}>
-            {t("Explore use cases", "Lihat studi kasus")}
-            <Icon name="out" size={16} />
-          </a>
-        </div>
-        <div className={"grid " + s.industries}>
-          <div className={s.industryScene}>
-            <div className={s.photo}>
-              <img
-                key={sector}
-                src={publicAsset(`/industry/${sectors[sector][0]}.jpg`)}
-                fetchPriority="low"
-                alt={sectors[sector][1]}
-              />
-            </div>
-            <WorkspaceFrame
-              className={s.industryWindow}
-              label={t("Workspace · Activity", "Workspace · Aktivitas")}
-              detail={t("Sample data", "Data contoh")}
-            >
-              <div className={s.industryRecord} key={sector} aria-live="polite">
-                <Icon name="file" size={18} />
-                <div>
-                  <small>{industryOutput[0]}</small>
-                  <strong>{industryOutput[1]}</strong>
-                  <p>{industryOutput[2]}</p>
-                </div>
-              </div>
-            </WorkspaceFrame>
-          </div>
-          <div>
-            {sectors.map(([, name, description], i) => (
-              <div className={s.sector} key={i}>
-                <button
-                  aria-expanded={sector === i}
-                  aria-controls={"sector-" + i}
-                  onClick={() => select(i)}
-                >
-                  {name}
-                  <Icon name={sector === i ? "minus" : "plus"} size={21} />
-                </button>
-                <p hidden={sector !== i} id={"sector-" + i}>
-                  {description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-      <VaultProtect id={id} dark={dark} reduced={reduced} />
-      <section className="section wrap grid" id="faq">
-        <h2 className={s.title}>
-          {t("Common", "Pertanyaan")}
-          <br />
-          <em>{t("questions.", "umum.")}</em>
-        </h2>
-        <div className={s.faq}>
-          {faq.map(([q, a], i) => (
-            <details key={i} name="faq">
-              <summary>
-                {q}
-                <Icon name="plus" size={21} />
-              </summary>
-              <p>
-                {a} <a href={faqLinks[i][0]}>{faqLinks[i][1]}</a>
-              </p>
-            </details>
-          ))}
-        </div>
-      </section>
-    </>
+    <section className="section wrap grid" id="faq">
+      <h2 className={s.title}>
+        {t("Common", "Pertanyaan")}
+        <br />
+        <em>{t("questions.", "umum.")}</em>
+      </h2>
+      <div className={s.faq}>
+        {faq.map(([q, a], i) => (
+          <details key={i} name="faq">
+            <summary>
+              {q}
+              <Icon name="plus" size={21} />
+            </summary>
+            <p>
+              {a} <a href={faqLinks[i][0]}>{faqLinks[i][1]}</a>
+            </p>
+          </details>
+        ))}
+      </div>
+    </section>
   );
 }
