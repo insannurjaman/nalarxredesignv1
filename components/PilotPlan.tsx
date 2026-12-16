@@ -470,7 +470,7 @@ export default function PilotPlan({
                   <i aria-hidden>
                     <b
                       data-fill
-                      style={{ width: `${(pilot.todayDays / peak) * 100}%` }}
+                      style={{ width: "100%" }}
                     />
                   </i>
                 </div>
@@ -480,7 +480,7 @@ export default function PilotPlan({
                   <i aria-hidden>
                     <b
                       data-fill
-                      style={{ width: `${(pilot.targetDays / peak) * 100}%` }}
+                      style={{ width: "100%" }}
                     />
                   </i>
                 </div>
@@ -567,24 +567,6 @@ export default function PilotPlan({
                 <Icon name="arrow" size={15} />
               </button>
             )}
-          </div>
-        </div>
-      </div>
-      <div className={s.actions}>
-        <div className={s.artifact}>
-          <span className={s.artifactIcon}>
-            <Icon name="file" size={21} />
-          </span>
-          <div>
-            <strong>
-              {t("What you take into the pilot", "Bekal untuk memulai pilot")}
-            </strong>
-            <p>
-              {t(
-                "A baseline report, a list of approved data sources and a named reviewer.",
-                "Laporan baseline, daftar sumber data yang disetujui, dan penanggung jawab peninjauan.",
-              )}
-            </p>
           </div>
         </div>
       </div>
