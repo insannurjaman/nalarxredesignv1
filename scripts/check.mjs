@@ -70,14 +70,33 @@ try {
   assert.equal(new URL(page.url()).hash, "#pilot");
   await page
     .locator("#pilot")
-    .getByRole("button", { name: "Connect systems" })
+    .getByRole("tab", { name: /Connect systems/ })
     .click();
   await page
     .locator("#pilot-detail")
     .getByText("Receivables ledger and invoices")
     .waitFor();
   await page.goto(url, { waitUntil: "networkidle" });
-  assert.equal(await page.locator("#pilot li").count(), 3);
+  const pilot = page.locator("#pilot");
+  const tabs = pilot.locator("[role='tab']");
+  assert.equal(await tabs.count(), 3);
+  assert.equal(await pilot.locator("[data-seg]").count(), 3);
+  assert.equal(
+    await pilot.locator("#pilot-detail").getAttribute("aria-labelledby"),
+    "pilot-tab-0",
+  );
+  await pilot.getByText("3 days", { exact: true }).waitFor();
+  await pilot.getByText("Pilot target", { exact: true }).waitFor();
+  await pilot.getByText("You keep:", { exact: true }).waitFor();
+  await tabs.nth(1).click();
+  await pilot.getByText("Read-only access", { exact: true }).waitFor();
+  await tabs.nth(2).click();
+  await pilot.getByText("Decision at week 8", { exact: true }).waitFor();
+  await tabs.nth(0).click();
+  await tabs.nth(0).focus();
+  await page.keyboard.press("ArrowDown");
+  assert.equal(await tabs.nth(1).getAttribute("aria-selected"), "true");
+  await audit(page, "Pilot");
   assert.equal(await page.locator("details[data-explorer][open]").count(), 0);
   const expand = async (id) => {
     const disclosure = page.locator(`details[data-explorer]:has(#${id})`);
@@ -151,8 +170,8 @@ try {
       }
       await click(
         lang === "en"
-          ? "EN — Switch to Bahasa Indonesia"
-          : "ID — Ganti ke English",
+          ? "EN: Switch to Bahasa Indonesia"
+          : "ID: Ganti ke English",
       );
     }
     console.log("checked", width);
@@ -312,7 +331,7 @@ try {
     null,
   );
   await click("Dark mode");
-  await click("EN — Switch to Bahasa Indonesia");
+  await click("EN: Switch to Bahasa Indonesia");
   await page.reload({ waitUntil: "networkidle" });
   assert.equal(await page.locator("html").getAttribute("lang"), "id");
   assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");

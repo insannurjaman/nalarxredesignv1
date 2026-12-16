@@ -20,7 +20,7 @@ for (const size of process.argv.slice(2).length
     await page.getByRole("button", { name: "Dark mode" }).click();
   if (size.includes("i"))
     await page
-      .getByRole("button", { name: "EN — Switch to Bahasa Indonesia" })
+      .getByRole("button", { name: "EN: Switch to Bahasa Indonesia" })
       .click();
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(1300);

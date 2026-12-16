@@ -12,7 +12,7 @@ const instrument = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Nalar — AI agents for your entire business",
+  title: "Nalar: AI agents for your entire business",
   description:
     "Explore how Nalar connects your company’s data, prepares work across departments and keeps decisions in your hands.",
   robots: { index: false, follow: false },

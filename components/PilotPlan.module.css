@@ -6,33 +6,78 @@
   justify-content: space-between;
   align-items: end;
   gap: 14px 36px;
-  margin-bottom: clamp(24px, 3vw, 40px);
+  margin-bottom: clamp(22px, 2.6vw, 34px);
 }
 .heading h2 {
-  font-size: clamp(42px, 5.8vw, 86px);
+  font-size: clamp(34px, 4.4vw, 60px);
 }
 .heading p {
   max-width: 36ch;
 }
+.eyebrow {
+  display: block;
+  margin-bottom: 10px;
+  font:
+    400 12px/1.45 var(--font-geist-mono),
+    monospace;
+  letter-spacing: 0;
+  color: var(--blue);
+}
+
+.weeks {
+  display: grid;
+  gap: 8px;
+  margin-bottom: clamp(14px, 1.8vw, 22px);
+}
+.track,
+.ranges {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  column-gap: 3px;
+}
+.track span {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--line);
+  transform-origin: left center;
+  transition: background 0.3s;
+}
+.track span[data-state="done"] {
+  background: color-mix(in srgb, var(--blue) 42%, var(--line));
+}
+.track span[data-state="active"] {
+  background: var(--blue);
+}
+.ranges span {
+  min-width: 0;
+  font:
+    400 11px/1.3 var(--font-geist-mono),
+    monospace;
+  letter-spacing: 0;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: color 0.3s;
+}
+.ranges span[data-state="active"] {
+  color: var(--ink);
+}
+
 .plan {
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
   gap: clamp(20px, 4vw, 64px);
-  border-block: 1px solid var(--line);
-  padding-block: 18px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 18px;
 }
 .steps {
   margin: 0;
   padding: 0;
   list-style: none;
   display: grid;
-  align-content: center;
+  align-content: start;
   gap: 5px;
 }
-.steps li {
-  position: relative;
-}
-.steps li:not(:first-child)::before {
+.steps button:not(:first-child)::before {
   position: absolute;
   content: "";
   inset: -14px auto auto 30px;
@@ -42,7 +87,7 @@
   transition: background 0.28s;
   pointer-events: none;
 }
-.steps li[data-reached="true"]::before {
+.steps button[data-reached="true"]::before {
   background: var(--blue);
 }
 .steps button {
@@ -59,7 +104,6 @@
   color: var(--muted);
 }
 .steps button > svg {
-  margin-left: auto;
   color: var(--ink);
   opacity: 0;
   transform: translateX(-5px);
@@ -67,15 +111,31 @@
     opacity 0.24s,
     transform 0.24s;
 }
-.steps button[aria-pressed="true"],
+.steps button[aria-selected="true"],
 .steps button:hover {
   color: var(--ink);
   border-color: var(--line);
   background: var(--panel);
 }
-.steps button[aria-pressed="true"] > svg {
+.steps button[aria-selected="true"] > svg {
   opacity: 1;
   transform: translateX(0);
+}
+.stepText {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+.stepRange {
+  margin-left: auto;
+  font:
+    400 11px/1.3 var(--font-geist-mono),
+    monospace;
+  letter-spacing: 0;
+  color: var(--muted);
+  white-space: nowrap;
 }
 .marker {
   display: inline-grid;
@@ -91,17 +151,18 @@
     border-color 0.24s,
     background 0.24s;
 }
-.steps button[aria-pressed="true"] .marker {
+.steps button[aria-selected="true"] .marker {
   color: var(--blue);
   background: var(--tint);
   border-color: color-mix(in srgb, var(--blue) 34%, var(--line));
 }
+
 .detail {
   min-width: 0;
   display: grid;
   grid-template-rows: auto 1fr auto;
   align-items: start;
-  min-height: 224px;
+  min-height: 300px;
   padding: clamp(14px, 2.1vw, 24px);
   border: 1px solid var(--line);
   border-radius: 13px;
@@ -110,21 +171,36 @@
 .detailHead {
   font-size: 13px;
   font-weight: 580;
-  padding-bottom: 10px;
+  padding-bottom: 0;
   border-bottom: 1px solid var(--line);
 }
 .detailHead span {
   color: var(--muted);
   padding-inline: 3px;
 }
+.detailHead > div {
+  padding-inline: 0;
+  border: 0;
+  background: transparent;
+}
 .detailBody {
-  min-height: 105px;
   padding-top: 13px;
-  animation: plan-in 0.36s var(--ease) both;
 }
 .detailBody > span {
   color: var(--muted);
   font-size: 13px;
+}
+.detailBody > span.stepLine {
+  display: block;
+  font:
+    400 11px/1.45 var(--font-geist-mono),
+    monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.label {
+  display: block;
+  margin-top: 12px;
 }
 .detailBody h3 {
   font-size: clamp(21px, 2.1vw, 34px);
@@ -134,60 +210,126 @@
 .detailBody p {
   font-size: 14px;
 }
+.rows {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 4px 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.row strong {
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.row i {
+  grid-column: 1 / -1;
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+.row i b {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--muted);
+  transform-origin: left center;
+}
+.row[data-kind="target"] i b {
+  background: var(--blue);
+}
+.row[data-kind="target"] strong {
+  color: var(--blue);
+}
+.sources {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+.sources li {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 12px;
+  font-size: 13px;
+}
+.sources small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.review {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+.draft {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--faint);
+}
+.draftHead {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 560;
+  color: var(--muted);
+}
+.draft p {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--ink);
+}
+.decision {
+  display: grid;
+  gap: 2px;
+  font-size: 13px;
+}
+.decision span,
+.decision small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.decision strong {
+  font-weight: 600;
+}
+.note {
+  margin-top: 14px;
+  color: var(--muted);
+}
+.keep {
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--ink);
+}
+.keep span {
+  color: var(--muted);
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .detail :global(.textlink) {
   justify-self: start;
   font-size: 13px;
   min-height: 44px;
-}
-.actions {
-  display: flex;
-  gap: 10px 16px;
-  flex-wrap: wrap;
-  align-items: center;
-  margin-top: 20px;
-}
-.actions small {
-  color: var(--muted);
-  font-size: 13px;
-}
-@keyframes plan-in {
-  from {
-    opacity: 0.2;
-    transform: translateY(7px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-@media (max-width: 740px) {
-  .heading {
-    flex-direction: column;
-    align-items: start;
-  }
-  .plan {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-  .steps button {
-    min-height: 48px;
-  }
-  .steps li:not(:first-child)::before {
-    height: 17px;
-    inset-block-start: -10px;
-  }
-  .detail {
-    min-height: 210px;
-  }
-}
-
-.detailHead {
-  padding-bottom: 0;
-}
-.detailHead > div {
-  padding-inline: 0;
-  border: 0;
-  background: transparent;
 }
 .detailActions {
   display: flex;
@@ -205,4 +347,69 @@
 }
 .nextStep:hover {
   border-color: var(--blue);
+}
+.actions {
+  display: flex;
+  gap: 10px 18px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 20px;
+}
+.discuss {
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.discuss:hover {
+  color: var(--ink);
+}
+
+.weeks[data-armed="true"] [data-seg],
+.pilot[data-armed="true"] [data-fill] {
+  transform: scaleX(0);
+}
+.weeks[data-armed="true"] [data-range],
+.pilot[data-armed="true"] [data-rise] {
+  opacity: 0;
+}
+
+@media (min-width: 741px) and (max-width: 1100px) {
+  .stepText {
+    display: grid;
+    gap: 1px;
+  }
+  .stepRange {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 740px) {
+  .heading {
+    flex-direction: column;
+    align-items: start;
+  }
+  .ranges {
+    display: none;
+  }
+  .plan {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .steps button {
+    min-height: 48px;
+  }
+  .steps button:not(:first-child)::before {
+    height: 17px;
+    inset-block-start: -10px;
+  }
+  .detail {
+    min-height: 0;
+  }
+  .sources li {
+    grid-template-columns: 22px minmax(0, 1fr);
+  }
+  .sources small {
+    grid-column: 2;
+  }
 }

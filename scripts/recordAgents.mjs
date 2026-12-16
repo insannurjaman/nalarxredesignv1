@@ -16,7 +16,7 @@ try {
   });
   const page = await ctx.newPage();
   await page.goto("http://127.0.0.1:3128/", { waitUntil: "networkidle" });
-  await page.getByRole("button", { name: /EN —/ }).click();
+  await page.getByRole("button", { name: /EN:/ }).click();
   const items = page.locator("#meet-agents button[aria-pressed]");
   await items
     .first()
