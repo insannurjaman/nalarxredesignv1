@@ -171,8 +171,8 @@ export default function Home() {
             <button
               className={s.lang}
               aria-label={t(
-                "EN — Switch to Bahasa Indonesia",
-                "ID — Ganti ke English",
+                "EN: Switch to Bahasa Indonesia",
+                "ID: Ganti ke English",
               )}
               onClick={language}
             >
