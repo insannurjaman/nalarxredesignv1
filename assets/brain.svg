@@ -1,0 +1,23 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 620">
+<defs>
+ <linearGradient id="tone" x1=".25" x2=".68" y2="1">
+ <stop stop-color="white"/><stop offset=".42" stop-color="#ededed"/><stop offset=".85" stop-color="#969696"/><stop offset="1" stop-color="#373737"/>
+ </linearGradient>
+ <path id="lobe" d="M340 132 C340 54 231 41 209 117 C150 111 110 157 117 215 C56 245 57 323 102 355 C64 417 119 486 171 478 C193 575 340 574 340 476Z"/>
+ <g id="half" stroke="black" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+  <use xlink:href="#lobe" fill="url(#tone)"/>
+  <g fill="none">
+   <path d="M209 117 Q200 148 223 171 M340 186 C313 173 284 182 278 214 S282 281 243 290 C212 298 181 278 184 249"/>
+   <path d="M117 215 Q154 199 174 217 M102 355 Q137 381 178 358 C214 338 267 364 265 405"/>
+   <path d="M171 478 Q165 444 193 428 M340 329 Q302 332 290 298 M340 458 C308 436 266 448 253 480"/>
+  </g>
+  <g fill="white" stroke-width="8"><circle cx="222" cy="172" r="13"/><circle cx="265" cy="405" r="13"/></g>
+ </g>
+</defs>
+<g transform="rotate(-9 350 310)">
+ <g fill="black" stroke="black" stroke-width="11" transform="translate(15 17)"><use xlink:href="#lobe"/><use xlink:href="#lobe" transform="translate(700) scale(-1 1)"/></g>
+ <use xlink:href="#half"/><use xlink:href="#half" transform="translate(700) scale(-1 1)"/>
+</g>
+<path transform="translate(-12 -13)" d="M113 78 Q117 115 153 119 Q117 123 113 161 Q108 123 73 119 Q108 115 113 78 "/><path transform="translate(20 39)" d="M595 424 Q601 471 645 476 Q601 481 595 528 Q589 481 545 476 Q589 471 595 424"/>
+<circle cx="661" cy="469" r="9"/><circle cx="183" cy="77" r="7"/>
+</svg>

@@ -1,0 +1,445 @@
+.platform {
+  border-top: 1px solid var(--line);
+  padding: clamp(74px, 7vw, 120px) 0;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 40% 54%;
+  justify-content: space-between;
+  align-items: center;
+  scroll-margin-top: 35px;
+}
+.eyebrow,
+.list button,
+.top,
+.controls,
+.city > div,
+.receipt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.eyebrow {
+  font-weight: 510;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+}
+.copy h2 {
+  margin: 22px 0 40px;
+  text-wrap: initial;
+  font-size: clamp(42px, 4.4vw, 73px);
+}
+.copy em {
+  display: block;
+}
+.list {
+  border-bottom: 1px solid var(--line);
+}
+.list button {
+  border-top: 1px solid var(--line);
+  width: 100%;
+  justify-content: flex-start;
+  position: relative;
+  padding: 18px 0;
+  text-align: left;
+  gap: 20px;
+}
+.list button:nth-child(2),
+.receipt[data-part="Workers"] {
+  --accent: var(--orange);
+}
+.list button:nth-child(3),
+.receipt[data-part="Vault"] {
+  --accent: var(--ink);
+}
+.list button:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  z-index: 1;
+  background: var(--accent, var(--blue));
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.65s var(--ease);
+}
+.list button[aria-pressed="true"]:before {
+  transform: scaleX(1);
+}
+.list i {
+  flex: none;
+  width: clamp(52px, 5.25vw, 84px);
+  aspect-ratio: 1.12;
+  mask-size: contain;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  background: var(--accent, var(--art));
+  transition: transform 0.6s var(--ease);
+}
+.list button:is(:hover, [aria-pressed="true"]) i {
+  transform: scale(1.12);
+}
+.list button span {
+  font-size: clamp(22px, 1.85vw, 31px);
+  letter-spacing: -0.036em;
+  font-weight: 500;
+  line-height: 1.22;
+}
+.list small {
+  display: block;
+  font-size: clamp(14px, 1.06vw, 17px);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.4;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.list svg {
+  margin-left: auto;
+  opacity: 0;
+  transform: translateX(-7px);
+  transition:
+    opacity 0.25s,
+    transform 0.42s var(--ease);
+}
+.list button:is(:hover, [aria-pressed="true"]) svg {
+  opacity: 1;
+  transform: none;
+}
+.mobileRole {
+  display: none;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.frame {
+  min-width: 0;
+  container-type: inline-size;
+}
+.stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--tint);
+  height: clamp(440px, 76cqw, 595px);
+  --unit: clamp(15px, 2.6cqw, 20px);
+  font-size: var(--unit);
+}
+.stage:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(currentColor 18%, transparent 23%) 0 0 / 4px 4px;
+  color: var(--blue);
+  opacity: 0.24;
+  mask-image: linear-gradient(128deg, #000, transparent 45%, #000);
+}
+.sheet,
+.receipt {
+  background: var(--panel);
+  box-shadow:
+    0 12px 46px -10px #1624552b,
+    0 3px 8px #1521570a;
+  position: absolute;
+  border: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+  border-radius: 15px;
+}
+.sheet {
+  inset: 10% 19% -60px 8%;
+  padding: 0 5.5%;
+}
+.top {
+  font-weight: 550;
+  font-size: 0.87em;
+  border-bottom: 1px solid var(--line);
+  height: 3.9em;
+}
+.top span {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.86em;
+}
+.title {
+  margin: 1.05em 0 0.65em;
+  font-size: 1.58em;
+  font-weight: 510;
+  letter-spacing: -0.041em;
+  line-height: 1.25;
+}
+.city {
+  margin-top: 0.6em;
+}
+.city + .city {
+  margin-top: 1.25em;
+}
+.city > div {
+  justify-content: space-between;
+  font-size: 0.92em;
+}
+.city strong {
+  font-weight: 580;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+}
+.city .bars {
+  display: grid;
+  grid-template-columns: repeat(20, 1fr);
+  gap: 4px;
+  margin-top: 0.54em;
+}
+.bars i {
+  height: 1.32em;
+  border-radius: 2px;
+  background: var(--faint);
+  transition:
+    background-color 0.38s,
+    transform 0.38s;
+  transform: scaleY(0.88);
+}
+.bars i[data-filled="true"] {
+  background: var(--blue);
+  transform: none;
+}
+.bars i[data-shift="true"] {
+  background: var(--orange);
+}
+.receipt {
+  bottom: 7%;
+  right: 6%;
+  width: 66%;
+  padding: 1.2em;
+  gap: 1em;
+  font-size: 0.92em;
+  min-height: 6.65em;
+  line-height: 1.4;
+}
+:global([data-theme="dark"]) .receipt {
+  background: #232833;
+}
+.receipt strong {
+  display: block;
+  font-size: 1.08em;
+  font-weight: 570;
+  letter-spacing: -0.022em;
+  margin-bottom: 0.25em;
+}
+.receipt div div {
+  font-size: 0.93em;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  aspect-ratio: 1;
+  background: var(--accent, var(--blue));
+  color: var(--paper);
+  border-radius: 10px;
+}
+.receipt[data-part="Workers"] .icon {
+  color: #161616;
+}
+.controls {
+  padding-top: 12px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.controls span {
+  font-size: 13px;
+  color: var(--muted);
+  margin-right: auto;
+  font-weight: 400;
+}
+.controls :is(a, button):last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 94px;
+  justify-content: flex-end;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+}
+@media (max-width: 1050px) {
+  .layout {
+    grid-template-columns: 42% 53%;
+  }
+  .list button {
+    gap: 12px;
+  }
+  .list svg {
+    display: none;
+  }
+  .copy h2 {
+    margin-bottom: 27px;
+  }
+  .list i {
+    width: 46px;
+  }
+}
+@container (max-width:490px) {
+  .sheet {
+    inset: 7% 10% -50px 6%;
+    padding-inline: 6%;
+  }
+  .receipt {
+    right: 5%;
+    width: 85%;
+    bottom: 7%;
+    padding: 1em;
+    gap: 12px;
+  }
+  .city .bars {
+    gap: 3px;
+  }
+  .stage {
+    height: 415px;
+  }
+}
+@media (max-width: 740px) {
+  .layout {
+    display: block;
+    max-width: 530px;
+    scroll-margin-top: 0;
+  }
+  .platform {
+    padding-block: 54px;
+  }
+  .copy h2 {
+    font-size: clamp(35px, 10.2vw, 54px);
+    margin: 16px 0 22px;
+  }
+  .list {
+    display: flex;
+    justify-content: space-between;
+  }
+  .list button {
+    flex-direction: column;
+    width: 32%;
+    text-align: center;
+    gap: 6px;
+    padding: 6px 0 12px;
+    border: 0;
+  }
+  .list button span {
+    font-size: 18px;
+  }
+  .list small {
+    display: none;
+  }
+  .list i {
+    width: 64px;
+  }
+  .mobileRole {
+    display: block;
+    min-height: 4.7em;
+    padding: 14px 0;
+    line-height: 1.4;
+    font-size: 15px;
+    animation: arrive 0.4s var(--ease);
+  }
+}
+@container (max-width:370px) {
+  .stage {
+    height: 384px;
+  }
+  .sheet {
+    inset: 6% 8% -50px 5%;
+  }
+  .title {
+    font-size: 1.38em;
+  }
+  .city + .city {
+    margin-top: 1.1em;
+  }
+  .city .bars {
+    gap: 2px;
+  }
+  .receipt {
+    width: 89%;
+    bottom: 5%;
+    font-size: 13px;
+  }
+}
+
+.record {
+  font-size: 0.9em;
+}
+.record > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  line-height: 1.4;
+  padding: 0.85em 0;
+  border-bottom: 1px solid var(--line);
+}
+.record[data-visible="true"] > div {
+  animation: arrive 0.46s var(--ease) backwards;
+}
+.record > div:nth-child(2) {
+  animation-delay: 0.09s;
+}
+.record > div:nth-child(3) {
+  animation-delay: 0.18s;
+}
+.record span {
+  color: var(--muted);
+}
+.record strong {
+  font-weight: 550;
+  text-align: right;
+}
+@container (max-width:370px) {
+  .record {
+    font-size: clamp(11.5px, 4cqw, 13.5px);
+  }
+}
+
+.layers {
+  display: grid;
+}
+.layers > div {
+  grid-area: 1/1;
+}
+.stage [data-visible] {
+  will-change: transform;
+  transition:
+    opacity 0.16s,
+    transform 0.2s var(--ease),
+    visibility 0s linear 0.2s;
+  opacity: 0;
+  transform: translateY(-6px);
+  visibility: hidden;
+}
+.stage [data-visible="true"] {
+  transition:
+    opacity 0.3s ease 0.07s,
+    transform 0.45s var(--ease) 0.05s;
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+}
+.city strong {
+  font-variant-numeric: tabular-nums;
+}
+@container (max-width:370px) {
+  .icon {
+    width: 34px;
+  }
+}

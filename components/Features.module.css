@@ -1,0 +1,348 @@
+.section h2 {
+  margin-bottom: clamp(36px, 5vw, 78px);
+  text-wrap: balance;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 39% 54%;
+  gap: 7%;
+  align-items: start;
+}
+.list > div {
+  border-top: 1px solid var(--line);
+}
+.list > div:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.list button {
+  width: 100%;
+  gap: 20px;
+  justify-content: flex-start;
+  font-size: clamp(21px, 1.9vw, 31px);
+  letter-spacing: -0.04em;
+  font-weight: 480;
+  min-height: clamp(58px, 4.8vw, 78px);
+}
+.list button span {
+  color: var(--muted);
+}
+.list button svg {
+  margin-left: auto;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: all 0.3s var(--ease);
+}
+.list button:is([aria-pressed="true"], :hover) svg {
+  opacity: 1;
+  transform: none;
+}
+.list button[aria-pressed="true"],
+.list button[aria-pressed="true"] span {
+  color: var(--blue);
+}
+.list p {
+  margin: 0 24px 24px 35px;
+  max-width: 42ch;
+  animation: reveal 0.36s var(--ease);
+}
+.mobile {
+  display: none;
+}
+.stage {
+  position: relative;
+  background: var(--tint);
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-direction: column;
+  min-height: clamp(540px, 42vw, 680px);
+  padding: 32px 8% 8%;
+  --tone: var(--blue);
+  transition: background-color 0.6s;
+}
+.stage[data-orange="true"] {
+  --tone: color-mix(in srgb, var(--orange) 60%, var(--ink));
+  background: color-mix(in srgb, var(--orange) 10%, var(--paper));
+}
+.meta {
+  position: absolute;
+  top: 21px;
+  left: 5%;
+  right: 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--muted);
+}
+.art {
+  position: relative;
+  margin-block: auto;
+  width: min(85%, 425px);
+  aspect-ratio: 140/124;
+  margin-bottom: -26px;
+}
+.art canvas,
+.art i {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.art i {
+  background: var(--art);
+  mask-size: contain;
+  mask-repeat: no-repeat;
+}
+.stage[data-orange="true"] .art i {
+  background: var(--orange);
+}
+.art canvas[data-active] + i {
+  visibility: hidden;
+}
+.card {
+  position: relative;
+  background: var(--panel);
+  width: 100%;
+  border-radius: 16px;
+  box-shadow: 0 12px 38px -18px #10173435;
+  padding: 20px 24px;
+  font-size: 15px;
+}
+.card header,
+.card footer,
+.task,
+.bar,
+.sources {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.card header {
+  line-height: 22px;
+  font-weight: 580;
+  letter-spacing: -0.015em;
+  margin-bottom: 14px;
+}
+.card header svg,
+.task svg {
+  color: var(--tone);
+  flex-shrink: 0;
+}
+.card p {
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.42;
+}
+.card footer {
+  line-height: 20px;
+  border-top: 1px solid var(--line);
+  margin-top: 15px;
+  padding-top: 13px;
+  color: var(--tone);
+  font-size: 14px;
+  font-weight: 520;
+}
+.task,
+.bar {
+  min-height: 30px;
+  font-size: 14px;
+}
+.task b,
+.bar b {
+  margin-left: auto;
+  font-weight: 550;
+}
+.bar {
+  display: grid;
+  grid-template-columns: 104px 1fr 65px;
+}
+.bar span {
+  height: 9px;
+  background: var(--faint);
+  border-radius: 3px;
+}
+.bar i {
+  height: 100%;
+  display: block;
+  background: var(--blue);
+  border-radius: 3px;
+  transform-origin: left;
+}
+.quote {
+  font-family: Georgia, serif;
+}
+.quote mark {
+  color: inherit;
+  background: linear-gradient(var(--tint), var(--tint)) left center/100% 100%
+    no-repeat;
+}
+.sources {
+  justify-content: space-between;
+  padding: 16px 0 5px;
+  background: linear-gradient(var(--line), var(--line)) center 60%/100% 1px
+    no-repeat;
+}
+.sources span {
+  background: var(--tint);
+  padding: 7px 9px;
+  font-size: 14px;
+  border-radius: 6px;
+}
+.bubble,
+.answer {
+  background: var(--tint);
+  border-radius: 12px 12px 2px 12px;
+  padding: 10px 14px;
+  width: fit-content;
+  margin-left: auto;
+}
+.answer {
+  background: var(--faint);
+  margin: 10px 0 0;
+  border-radius: 12px 12px 12px 2px;
+}
+.answer small {
+  color: var(--muted);
+  margin-left: 8px;
+}
+.stage[data-ready="true"] .card > * {
+  animation: reveal 0.48s var(--ease) both;
+}
+.stage[data-ready="true"] .card > :nth-child(2) {
+  animation-delay: 0.26s;
+}
+.stage[data-ready="true"] .card > :nth-child(3) {
+  animation-delay: 0.55s;
+}
+.stage[data-ready="true"] .card > :nth-child(4) {
+  animation-delay: 0.75s;
+}
+.stage[data-ready="true"] .card footer {
+  animation-delay: 1.15s;
+}
+.stage[data-ready="true"] .bar i {
+  animation: grow 0.8s 0.65s var(--ease) both;
+}
+.stage[data-ready="true"] .quote mark {
+  animation: highlight 0.8s 0.64s var(--ease) both;
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes highlight {
+  from {
+    background-size: 0 100%;
+  }
+}
+@media (max-width: 1000px) {
+  .layout {
+    grid-template-columns: 42% 54%;
+    gap: 4%;
+  }
+  .list button {
+    gap: 10px;
+  }
+  .list p {
+    margin-left: 25px;
+    font-size: 15px;
+  }
+  .art {
+    width: 100%;
+    margin-bottom: 0;
+  }
+  .card {
+    padding: 16px;
+  }
+  .sources span {
+    font-size: 12px;
+    padding: 6px;
+  }
+}
+@media (max-width: 760px) {
+  .layout {
+    display: block;
+  }
+  .list {
+    display: none;
+  }
+  .mobile {
+    display: block;
+  }
+  .mobile select {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: 530;
+    min-height: 52px;
+    padding: 0 12px;
+  }
+  .mobile p {
+    margin: 16px 0 22px;
+    min-height: 6em;
+  }
+  .stage {
+    min-height: 450px;
+    padding: 44px 14px 14px;
+  }
+  .art {
+    width: min(92%, 300px);
+    margin-bottom: -15px;
+  }
+  .meta {
+    top: 14px;
+  }
+}
+@media (max-width: 430px) {
+  .card {
+    font-size: 14px;
+    padding: 15px;
+  }
+  .card p {
+    font-size: 15px;
+  }
+  .bar,
+  .task,
+  .card footer {
+    font-size: 13px;
+  }
+  .bar {
+    grid-template-columns: 90px 1fr 54px;
+  }
+  .sources {
+    gap: 4px;
+  }
+  .sources span {
+    font-size: 11px;
+    padding: 6px 4px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stage[data-ready="false"] .card > * {
+    opacity: 0;
+  }
+  .stage .card > * {
+    will-change: transform;
+  }
+  .art canvas,
+  .art i {
+    transition: opacity 0.4s ease;
+  }
+  .art canvas:not([data-active]),
+  .art canvas[data-active] + i {
+    opacity: 0;
+    visibility: visible;
+  }
+}

@@ -1,0 +1,22 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 620">
+<defs>
+ <linearGradient id="tone" x1=".28" x2=".55" y2="1"><stop stop-color="white"/><stop offset=".5" stop-color="#e4e4e4"/><stop offset="1" stop-color="#7d7d7d"/></linearGradient>
+ <linearGradient id="sleeve" x2="1" y2=".2"><stop stop-color="#aaa"/><stop offset="1" stop-color="#222"/></linearGradient>
+ <path id="palm" d="M282 463 Q273 440 248 408 L193 332 Q173 305 197 289 Q218 274 244 296 L285 333 V145 A32 32 0 0 1 349 145 V257 Q350 225 382 225 Q412 225 412 257 V272 Q414 244 442 244 Q472 244 472 276 V293 Q474 269 500 270 Q529 270 529 303 V354 C530 400 499 433 496 463Z"/>
+</defs>
+<g transform="translate(-7 -18)" stroke="black" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+ <circle cx="235" cy="190" r="121"/>
+ <circle cx="223" cy="180" r="121" fill="url(#tone)"/>
+ <path fill="none" stroke-width="25" d="M160 180 L204 222 L285 133"/>
+ <path d="M376 139l42 -15M368 85l35 -29M390 194l42 6"/>
+ <g transform="rotate(-32 385 354) translate(8 40)">
+ <use xlink:href="#palm" transform="translate(12 9)"/>
+ <use xlink:href="#palm" fill="url(#tone)"/>
+ <path d="M349 246v57M412 267v47M472 281v45M285 333q45 20 49 66" fill="none"/>
+ <rect x="261" y="456" width="254" height="82" rx="19" fill="url(#sleeve)"/>
+ <circle cx="464" cy="496" r="14" fill="white" stroke-width="7"/>
+ </g>
+</g>
+<path d="M161 387 Q166 425 206 430 Q166 435 161 474 Q156 435 116 430 Q156 425 161 387 M569 160 Q573 192 604 196 Q573 200 569 233 Q565 200 534 196 Q565 192 569 160"/>
+<circle cx="104" cy="385" r="8"/>
+</svg>

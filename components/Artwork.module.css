@@ -1,0 +1,843 @@
+.figure {
+  container-type: inline-size;
+  min-width: 0;
+  --portrait: #284cde;
+  --workers: #bc3810;
+  --approved: #1f704f;
+  --layer: #f7f8fa;
+  --message: #edf1fa;
+  --edge: #dcdedc;
+  --shadow: 0 14px 34px #1b253e1d;
+}
+:global([data-theme="dark"]) .figure {
+  --portrait: #88a8ff;
+  --workers: #ff8c62;
+  --approved: #77deb5;
+  --layer: #20242f;
+  --message: #293346;
+  --edge: #343945;
+  --shadow: none;
+}
+.transcript {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.stage {
+  --tone: var(--portrait);
+  --top: 32.6em;
+  --card: 36.8em;
+  --size: 33.9em;
+  --side: 2em;
+  --head: 5.2em;
+  --art-y: 16.3em;
+  --action: 0.55s cubic-bezier(0.35, 0, 0.18, 1);
+  font-size: 1.5873cqw;
+  letter-spacing: -0.023em;
+  height: 73.2em;
+  position: relative;
+  line-height: 1.25;
+  white-space: nowrap;
+  user-select: none;
+}
+.stage[data-product="1"] {
+  --tone: var(--orange);
+}
+.stage[data-product="2"] {
+  --tone: var(--ink);
+}
+.stage[data-stage="ask"] .card {
+  overflow: clip;
+}
+.stage[data-stage="ask"] {
+  --card: 16.9em;
+  --top: 38.9em;
+  --size: 39em;
+  --art-y: 19.9em;
+}
+.stage[data-stage="stock"] {
+  --card: 22.1em;
+  --top: 35.6em;
+  --size: 36.35em;
+  --art-y: 18em;
+}
+.stage[data-stage="analysis"] {
+  --card: 27em;
+  --top: 34.5em;
+  --size: 35.4em;
+  --art-y: 17.4em;
+}
+.art {
+  position: relative;
+  height: var(--top);
+  transition:
+    height var(--action),
+    color 0.5s;
+  color: var(--tone);
+}
+.portrait,
+.pair {
+  position: absolute;
+  top: var(--art-y);
+  left: 50%;
+  translate: -50% -50%;
+  transition:
+    top var(--action),
+    width var(--action),
+    opacity 0.32s;
+}
+.portrait {
+  width: var(--size);
+  aspect-ratio: 35/31;
+}
+.portrait::before {
+  content: "";
+  position: absolute;
+  inset: -10%;
+  background: radial-gradient(closest-side, currentColor, transparent);
+  opacity: 0.09;
+}
+.portrait canvas,
+.poster {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.poster {
+  transition: opacity 0.25s;
+  mask: center/contain no-repeat;
+  background: currentColor;
+}
+.portrait canvas[data-active] + .poster {
+  opacity: 0;
+}
+.trails {
+  transition: opacity 0.34s;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.dust,
+.pulse {
+  animation: flow 1.62s linear infinite;
+}
+.pulse {
+  animation-duration: 2.3s;
+  stroke-dasharray: 4 200;
+  opacity: 0.8;
+}
+.trails g:nth-child(2) .pulse {
+  animation-delay: 0.12s;
+}
+.trails g:last-child .pulse {
+  animation-delay: 0.52s;
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -102;
+  }
+}
+.pair {
+  width: 77.46%;
+  height: 0;
+  color: var(--ink);
+}
+.pair span {
+  position: absolute;
+  left: 0;
+  top: -2.2em;
+  translate: -50% -50%;
+  width: 8.9em;
+  height: 4.8em;
+  border-radius: 1.4em;
+  background: white;
+  border: 1px solid #dfe2ea;
+  box-shadow: 0 10px 25px #1b253e12;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+.pair span:last-child {
+  left: 100%;
+  top: 2.2em;
+}
+.pair img {
+  width: 60%;
+  height: 68%;
+  object-fit: contain;
+}
+.pair img[src*="sap"] {
+  width: 53%;
+}
+.pair[data-role="Workers"] span,
+.pair[data-role="Vault"] span {
+  background: var(--panel);
+  border-color: var(--edge);
+}
+.pair[data-role="Workers"] span {
+  font-size: 1.5em;
+  font-weight: 560;
+  width: 7.73em;
+  height: 3.73em;
+  border-radius: 0.93em;
+  top: -1.45em;
+}
+.pair[data-role="Workers"] span:last-child {
+  top: 1.45em;
+}
+.pair strong {
+  font-weight: inherit;
+}
+.pair small {
+  font-size: 0.94em;
+  font-weight: 490;
+  color: var(--muted);
+  margin-top: 0.2em;
+}
+.pair span:last-child small {
+  color: var(--approved);
+}
+.pair[data-role="Vault"] span {
+  width: 5em;
+  height: 5em;
+}
+.pair svg {
+  width: 2.2em;
+  height: 2.2em;
+}
+.stage [data-on="false"] {
+  opacity: 0;
+  pointer-events: none;
+}
+.card {
+  position: relative;
+  width: 86.67%;
+  height: var(--card);
+  margin: auto;
+  border-radius: 2.3em;
+  box-shadow:
+    var(--shadow),
+    inset 0 0 0 1px var(--edge);
+  background: var(--panel);
+  transition: height var(--action);
+}
+.stage[data-reset="true"] .chat {
+  opacity: 0;
+  transform: translateY(0.8em);
+}
+.head,
+.head strong,
+.head button span,
+.answer,
+.route,
+.approval,
+.forecast,
+.footer,
+.footer strong,
+.ask,
+.draft,
+.bubble,
+.bubble i,
+.thinking,
+.calculating {
+  display: flex;
+  align-items: center;
+}
+.head {
+  height: var(--head);
+  padding: 0 var(--side);
+  border-bottom: 1px solid var(--edge);
+  justify-content: space-between;
+}
+.head strong {
+  font-size: 1.8em;
+  gap: 0.5em;
+  font-weight: 665;
+  letter-spacing: -0.04em;
+}
+.mark {
+  display: inline-block;
+  background: url(/brand/mark.svg) center/contain no-repeat;
+  width: 1.12em;
+  height: 1.12em;
+  flex: none;
+}
+.head button {
+  position: relative;
+  font-size: max(12px, 1.4em);
+  font-weight: 470;
+  width: 23%;
+  height: 100%;
+  border-radius: 1em;
+  color: var(--muted);
+}
+.head button + button::before {
+  content: "";
+  position: absolute;
+  right: 103%;
+  width: 11%;
+  height: 1px;
+  background: var(--line);
+}
+.head button span {
+  height: 2.12em;
+  padding-inline: 1em;
+  border-radius: 2em;
+  gap: 0.55em;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+.head button i {
+  position: relative;
+  width: 0.54em;
+  height: 0.54em;
+  background: var(--line);
+  border-radius: 50%;
+  transition: background 0.24s;
+}
+.head button svg {
+  color: var(--approved);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  opacity: 0;
+  transition: opacity 0.24s;
+}
+.head button i[data-done="true"] {
+  background: transparent;
+}
+.head button i[data-done="true"] svg {
+  opacity: 1;
+}
+.head button[aria-pressed="true"] span,
+.head button:hover span {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--tone) 10%, transparent);
+  font-weight: 560;
+}
+.stage[data-product="1"] button[aria-pressed="true"] span {
+  color: var(--workers);
+}
+.stage[data-product="0"] button[aria-pressed="true"] span {
+  color: var(--blue);
+}
+.head button[aria-pressed="true"] i {
+  background: currentColor;
+}
+.chat {
+  position: relative;
+  margin: 0 var(--side);
+  height: calc(100% - var(--head) - 4.1em);
+  min-height: 80px;
+  transition:
+    opacity 0.33s,
+    transform 0.33s var(--ease);
+}
+.ask,
+.bubble,
+.answer,
+.calculating,
+.chart,
+.footer,
+.footer strong,
+.footer span,
+.approval,
+.waiting,
+.draft,
+.answer small,
+.thinking {
+  position: absolute;
+  transition:
+    opacity 0.23s,
+    transform 0.38s var(--ease);
+}
+.ask,
+.footer {
+  font-size: 1.29em;
+  color: var(--muted);
+  font-weight: 450;
+  justify-content: space-between;
+}
+.ask {
+  top: 0.9em;
+  left: 0;
+  right: 0;
+}
+.bubble {
+  top: 2.36em;
+  right: 0;
+  min-width: 100%;
+  height: 2.88em;
+  padding: 0 1.06em;
+  background: var(--layer);
+  box-shadow: inset 0 0 0 1px var(--edge);
+  border-radius: 1em;
+  font-size: 1.7em;
+  font-weight: 480;
+  letter-spacing: -0.023em;
+  transition:
+    min-width 0.48s var(--ease),
+    top 0.48s var(--ease),
+    height 0.48s,
+    background 0.48s,
+    border-radius 0.48s;
+}
+.bubble[data-sent="true"] {
+  min-width: 59%;
+  top: 0.89em;
+  height: 2.59em;
+  background: var(--message);
+  border-bottom-right-radius: 0.3em;
+  box-shadow: none;
+}
+.bubble i {
+  position: absolute;
+  right: 0.47em;
+  background: var(--ink);
+  color: var(--paper);
+  width: 2em;
+  height: 2em;
+  justify-content: center;
+  border-radius: 50%;
+  transition:
+    scale 0.14s,
+    opacity 0.12s;
+}
+.bubble i[data-press="true"] {
+  scale: 0.88;
+}
+.bubble[data-sent="true"] i {
+  opacity: 0;
+}
+.caret {
+  border-left: 1px solid;
+  margin-left: 1px;
+}
+.answer {
+  left: 0;
+  top: 4.16em;
+  gap: 0.75em;
+  font-weight: 585;
+  letter-spacing: -0.028em;
+  font-size: 1.95em;
+}
+.answer small,
+.thinking,
+.calculating,
+.waiting {
+  color: var(--muted);
+  font-weight: 440;
+  letter-spacing: -0.017em;
+}
+.answer small {
+  font-size: 0.775em;
+  top: 1.94em;
+  left: 2.41em;
+}
+.thinking {
+  left: 2.28em;
+  font-size: 0.82em;
+}
+.calculating {
+  font-size: 1.6em;
+  top: 9.2em;
+  left: 2.25em;
+}
+.dots {
+  display: inline-block;
+  margin-left: 0.8em;
+  width: 0.32em;
+  height: 0.32em;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow:
+    0.62em 0,
+    1.24em 0;
+  animation: think 0.43s ease-in-out alternate infinite;
+}
+.thinking .dots {
+  color: var(--blue);
+}
+.calculating .dots {
+  color: var(--orange);
+}
+@keyframes think {
+  to {
+    translate: 0 -0.22em;
+  }
+}
+.chart {
+  left: 0;
+  right: 0;
+  top: 14.4em;
+  height: 13em;
+  border-radius: 1.5em;
+  box-shadow: inset 0 0 0 1px var(--edge);
+  background: var(--layer);
+  padding: 0 1.7em;
+}
+.chart[data-on="false"],
+.answer[data-on="false"],
+.approval[data-on="false"],
+.footer strong[data-on="false"] {
+  transform: translateY(0.55em);
+}
+.route {
+  height: 2.9em;
+  gap: 0.67em;
+  font-size: 1.6em;
+  font-weight: 560;
+  letter-spacing: -0.02em;
+}
+.route strong {
+  margin-left: auto;
+  font-weight: 600;
+}
+.route svg,
+.approval svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+.bar {
+  display: flex;
+  gap: 0.5em;
+  height: 1.1em;
+}
+.bar i {
+  flex: 1;
+  position: relative;
+  border-radius: 0.27em;
+  background: var(--line);
+  overflow: hidden;
+}
+.bar i:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: var(--orange);
+  transition: transform 0.18s;
+}
+.bar i:nth-child(-n + 4):after {
+  background: var(--portrait);
+}
+.bar i[data-full="true"]:after {
+  transform: scaleX(1);
+}
+.forecast {
+  height: 4.8em;
+  gap: 0.8em;
+  font-size: 1.45em;
+  font-weight: 455;
+  color: var(--muted);
+  transition: transform 0.42s var(--ease);
+  transform-origin: left;
+}
+.forecast strong {
+  font-weight: 600;
+  font-size: 1.16em;
+  color: var(--ink);
+}
+.chart[data-review="true"] .forecast {
+  transform: translateY(-1.08em) scale(0.91);
+}
+.draft {
+  font-size: 1.5em;
+  right: 1.13em;
+  top: 4.94em;
+  height: 2.4em;
+  width: 8.67em;
+  color: var(--paper);
+  background: var(--ink);
+  font-weight: 540;
+  border-radius: 5em;
+  justify-content: center;
+  transition:
+    opacity 0.22s,
+    transform 0.14s;
+}
+.draft[data-press="true"] {
+  transform: scale(0.95);
+}
+.pointer {
+  position: absolute;
+  width: 1.8em;
+  left: 72%;
+  top: 62%;
+  transition:
+    transform 0.74s ease-in-out,
+    opacity 0.18s;
+}
+.pointer[data-on="false"] {
+  transform: translate(3.45em, 1em);
+}
+.tap {
+  display: none;
+}
+.waiting,
+.approval {
+  top: 5.8em;
+  font-size: 1.56em;
+  gap: 0.6em;
+  font-weight: 540;
+}
+.footer {
+  bottom: 1.18em;
+  left: 3.72%;
+  right: 3.72%;
+}
+.footer span,
+.footer strong {
+  right: 0;
+}
+.footer strong {
+  gap: 0.6em;
+  color: var(--approved);
+  font-weight: 510;
+}
+
+/* At narrower widths the card fills its column. Keep the tap targets at
+   least 44px high independently of the illustration's scaling. */
+@container (width < 550px) {
+  .stage {
+    font-size: clamp(8.15px, 2.5641cqw, 11.6px);
+    height: calc(43.7em + var(--head));
+    --top: 17.6em;
+    --card: 28.5em;
+    --side: 1.35em;
+    --head: max(4.4em, 44px);
+    --size: 18.7em;
+    --art-y: 9.4em;
+  }
+  .stage[data-stage="ask"] {
+    --card: 13em;
+    --top: 24.1em;
+    --size: 21.5em;
+    --art-y: 13.45em;
+  }
+  .stage[data-stage="stock"] {
+    --card: 16.4em;
+    --top: 20.7em;
+    --size: 20em;
+    --art-y: 11.35em;
+  }
+  .stage[data-stage="analysis"] {
+    --card: 19.7em;
+    --top: 19.55em;
+    --size: 19.5em;
+    --art-y: 10.6em;
+  }
+  .pair {
+    width: 73.6%;
+  }
+  .pair span {
+    width: 5.8em;
+    height: 3.4em;
+    border-radius: 1.1em;
+    top: -1.2em;
+  }
+  .pair span:last-child {
+    top: 1.2em;
+  }
+  .pair[data-role="Workers"] span {
+    font-size: 1.2em;
+    width: 6.5em;
+    height: 3.7em;
+    top: -1em;
+  }
+  .pair[data-role="Workers"] span:last-child {
+    top: 1em;
+  }
+  .pair[data-role="Vault"] span {
+    width: 3.8em;
+    height: 3.8em;
+  }
+  .pair svg {
+    width: 1.8em;
+    height: 1.8em;
+  }
+  .card {
+    width: calc(100% - 3.6em);
+    border-radius: 1.7em;
+    height: calc(var(--card) + var(--head) - 4em);
+  }
+  .head strong {
+    font-size: 1.42em;
+    gap: 0.32em;
+  }
+  .head button {
+    font-size: max(11px, 1.2em);
+    width: 24%;
+  }
+  .head button span {
+    padding-inline: 0.7em;
+    gap: 0.45em;
+  }
+  .head button + button::before {
+    right: 99%;
+    width: 9%;
+  }
+  .ask,
+  .footer {
+    font-size: max(10px, 1.13em);
+  }
+  .ask {
+    top: 0.6em;
+  }
+  .bubble {
+    font-size: 1.4em;
+    padding: 0 0.93em;
+    top: 2em;
+  }
+  .bubble[data-sent="true"] {
+    min-width: 72%;
+    top: 0.71em;
+    height: 2.43em;
+  }
+  .bubble svg {
+    width: 1.2em;
+  }
+  .answer {
+    top: 3.58em;
+    font-size: 1.52em;
+    gap: 0.53em;
+  }
+  .answer .mark {
+    width: 1em;
+    height: 1em;
+  }
+  .answer small {
+    font-size: 0.83em;
+    left: 1.84em;
+    top: 1.8em;
+  }
+  .thinking {
+    font-size: 0.87em;
+    left: 1.76em;
+  }
+  .calculating {
+    font-size: 1.31em;
+    top: 7.68em;
+    left: 1.77em;
+  }
+  .chart {
+    left: 0;
+    top: 10.3em;
+    height: 10.6em;
+    border-radius: 1.3em;
+    padding: 0 1.3em;
+  }
+  .route {
+    font-size: 1.35em;
+    gap: 0.44em;
+    height: 2.75em;
+  }
+  .bar {
+    height: 0.9em;
+    gap: 0.3em;
+  }
+  .forecast {
+    font-size: 1.25em;
+    height: 4.65em;
+    gap: 0.6em;
+  }
+  .chart[data-review="true"] .forecast {
+    transform: translateY(-0.96em) scale(0.94);
+  }
+  .draft {
+    font-size: 1.3em;
+    top: 4.54em;
+    right: 1em;
+    width: 7.54em;
+    height: 2.46em;
+  }
+  .pointer {
+    display: none;
+  }
+  .tap {
+    display: block;
+    position: absolute;
+    right: 1.2em;
+    bottom: -0.16em;
+    width: 1.5em;
+    height: 1.5em;
+    border: 1.5px solid;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--paper) 42%, transparent);
+  }
+  .tap[data-on="true"] {
+    animation: tap 0.42s ease-out both;
+  }
+  .waiting,
+  .approval {
+    font-size: 1.3em;
+    top: 5.82em;
+    gap: 0.5em;
+  }
+  .footer {
+    bottom: 1.02em;
+  }
+}
+@keyframes tap {
+  from {
+    scale: 0.5;
+  }
+  to {
+    scale: 2.3;
+    opacity: 0;
+  }
+}
+@container (width < 350px) {
+  .head button + button::before {
+    display: none;
+  }
+  .head button span {
+    padding-inline: 0.54em;
+  }
+  .head {
+    padding-inline: 1.16em;
+  }
+}
+@media (min-width: 741px) {
+  @container (width < 550px) {
+    .stage {
+      font-size: clamp(8.4px, 2.68cqw, 12.3px);
+    }
+    .card {
+      width: calc(100% - 26px);
+    }
+  }
+}
+.card,
+.approval,
+.answer,
+.footer strong,
+.chart {
+  will-change: transform;
+}
+.chart {
+  transition:
+    opacity 0.4s,
+    transform 0.45s var(--ease);
+}
+.forecast strong {
+  min-width: 4em;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pointer,
+  .tap,
+  .pulse {
+    display: none;
+  }
+}

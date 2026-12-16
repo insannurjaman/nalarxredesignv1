@@ -1,0 +1,412 @@
+.roster button,
+.example {
+  --agent: var(--light-ink);
+}
+:global([data-theme="dark"]) .roster button,
+:global([data-theme="dark"]) .example {
+  --agent: var(--dark-ink);
+}
+.head,
+.name {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 18px;
+}
+.head p {
+  font-size: 16px;
+  text-wrap: balance;
+}
+.roster {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  margin: clamp(35px, 4vw, 68px) 0 clamp(32px, 4.4vw, 72px);
+  border-block: 1px solid var(--line);
+}
+.roster button {
+  position: relative;
+  flex-direction: column;
+  font-size: clamp(13px, 1vw, 16px);
+  gap: 5px;
+  padding: 19px 0;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.roster i,
+.portrait i {
+  display: block;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  background: var(--agent);
+}
+.roster i {
+  width: clamp(64px, 5.55vw, 88px);
+  aspect-ratio: 140/124;
+  transition: transform 0.4s var(--ease);
+}
+.roster button:is(:hover, [aria-pressed="true"]) {
+  color: var(--ink);
+}
+.roster button[aria-pressed="true"] {
+  font-weight: 600;
+}
+.roster button:is(:hover, [aria-pressed="true"]) i {
+  transform: translateY(-4px) scale(1.16);
+}
+.roster button:after {
+  position: absolute;
+  content: "";
+  bottom: -1px;
+  height: 3px;
+  width: 100%;
+  background: var(--agent);
+  transform: scaleX(0);
+  transition: transform 0.36s var(--ease);
+}
+.roster button[aria-pressed="true"]:after {
+  transform: scaleX(1);
+}
+.example {
+  display: grid;
+  grid-template-columns: 42% 50%;
+  gap: 8%;
+  align-items: center;
+}
+.portrait {
+  position: relative;
+  aspect-ratio: 140/124;
+}
+.portrait canvas,
+.portrait i {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.portrait canvas {
+  opacity: 0;
+  mask-image: radial-gradient(
+    ellipse closest-side,
+    black 86%,
+    transparent 115%
+  );
+}
+.portrait canvas[data-active] {
+  opacity: 1;
+}
+.portrait canvas[data-active] + i {
+  visibility: hidden;
+}
+.content {
+  max-width: 610px;
+}
+.name {
+  align-items: center;
+  font-size: 17px;
+  font-weight: 560;
+}
+.name span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.name span:before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  transform: rotate(45deg);
+  background: var(--agent);
+}
+.name small,
+.response > p {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0.45;
+    transform: translateY(6px);
+  }
+}
+.response h3 {
+  margin-top: 24px;
+  font-size: clamp(34px, 3.05vw, 52px);
+
+  line-height: 1.06;
+}
+.response blockquote {
+  margin: 18px 0 10px;
+  font-size: clamp(18px, 1.4vw, 23px);
+  line-height: 1.45;
+  text-wrap: pretty;
+  color: var(--muted);
+}
+.response details {
+  margin: 23px 0 13px;
+  padding: 5px 0;
+  border-block: 1px solid var(--line);
+}
+.response summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  list-style: none;
+  min-height: 44px;
+  color: color-mix(in srgb, var(--agent) 63%, var(--ink));
+  font-size: 15px;
+  font-weight: 510;
+}
+.response summary::-webkit-details-marker {
+  display: none;
+}
+.response summary svg:last-child {
+  margin-left: auto;
+  transition: transform 0.25s;
+}
+.response details[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.response details p {
+  padding: 6px 8px 18px 26px;
+  animation: enter 0.3s var(--ease);
+}
+@media (max-width: 1220px) {
+  .roster {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    row-gap: 1px;
+  }
+  .roster button {
+    padding: 12px 0;
+    font-size: 14px;
+    gap: 2px;
+  }
+  .roster button:nth-child(-n + 6) {
+    border-bottom: 1px solid var(--line);
+  }
+  .example {
+    grid-template-columns: 41% 54%;
+    gap: 5%;
+  }
+  .head p {
+    max-width: 36ch;
+  }
+}
+@media (max-width: 740px) {
+  .head {
+    display: block;
+  }
+  .head p {
+    margin-top: 14px;
+    font-size: 15px;
+  }
+  .roster {
+    margin: 26px 0 22px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .roster i {
+    width: 54px;
+  }
+  .roster button {
+    font-size: clamp(12px, 3.18vw, 14px);
+    padding: 9px 0;
+  }
+  .roster button:nth-child(-n + 8) {
+    border-bottom: 1px solid var(--line);
+  }
+  .example {
+    display: block;
+  }
+  .portrait {
+    width: min(61%, 236px);
+    margin: auto;
+  }
+  .name {
+    margin-top: 15px;
+    font-size: 15px;
+  }
+  .response h3 {
+    font-size: 30px;
+    min-height: 0;
+    margin-top: 16px;
+  }
+  .response blockquote {
+    font-size: 17px;
+    margin-top: 12px;
+  }
+}
+@media (max-width: 365px) {
+  .roster {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .roster button:nth-child(9) {
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+.stage {
+  --accent: color-mix(in srgb, var(--agent) 65%, var(--ink));
+  margin-top: 20px;
+}
+.record {
+  border-radius: 15px;
+  background: var(--panel);
+  border: 1px solid color-mix(in srgb, var(--agent) 16%, var(--line));
+  overflow: hidden;
+  font-size: 15px;
+  box-shadow: 0 5px 14px -10px #151e3826;
+}
+.recordHead,
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.recordHead {
+  flex-wrap: wrap;
+  gap: 3px 15px;
+  padding: 14px 16px;
+  background: color-mix(in srgb, var(--agent) 8%, var(--panel));
+}
+.recordHead strong {
+  font-weight: 570;
+  color: var(--accent);
+}
+.recordHead small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.recordHead + div {
+  padding: 10px 16px;
+}
+.row {
+  min-height: 35px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.row b {
+  font-weight: 540;
+  white-space: nowrap;
+}
+.ledger .row + .row {
+  border-top: 1px solid var(--line);
+}
+.bars {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  column-gap: 16px;
+}
+.bars .row {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1/-1;
+  column-gap: inherit;
+}
+.bars b {
+  text-align: right;
+}
+.row > i {
+  background: var(--faint);
+  height: 8px;
+  border-radius: 2px;
+}
+.row > i > i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--agent);
+  transform-origin: left;
+}
+.timeline .row {
+  position: relative;
+  padding-left: 22px;
+}
+.timeline .row:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--agent);
+  box-sizing: border-box;
+}
+.timeline .row:last-child:before {
+  background: var(--agent);
+}
+.timeline .row:first-child:after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: calc(50% + 5px);
+  height: calc(100% - 10px);
+  background: var(--agent);
+  width: 2px;
+  opacity: 0.45;
+}
+.slots {
+  display: flex;
+  gap: 8px;
+}
+.slots .row {
+  flex: 1;
+  justify-content: center;
+  gap: 5px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--agent) 7%, var(--panel));
+  border-radius: 6px;
+  min-height: 58px;
+}
+.slots b {
+  font-size: 11px;
+}
+.stage[data-mark="waiting"] .row {
+  opacity: 0;
+}
+.stage[data-mark="checking"] .row {
+  animation: appear 0.45s var(--ease) both;
+}
+.stage[data-mark="checking"] .row i i {
+  animation: grow 0.72s var(--ease) both;
+}
+.stage[data-mark="checking"] .row:nth-child(2),
+.stage[data-mark="checking"] .row:nth-child(2) i i {
+  animation-delay: 0.25s;
+}
+.stage[data-mark="checking"] .row:nth-child(3),
+.stage[data-mark="checking"] .row:nth-child(3) i i {
+  animation-delay: 0.5s;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+@media (max-width: 960px) {
+  .recordHead {
+    padding: 10px 13px;
+  }
+  .recordHead + div {
+    padding: 7px 13px;
+  }
+  .row {
+    font-size: 13px;
+    gap: 7px;
+  }
+  .bars {
+    column-gap: 9px;
+  }
+  .slots .row {
+    flex-direction: column;
+    gap: 0;
+  }
+}

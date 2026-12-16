@@ -1,0 +1,352 @@
+.section h2 {
+  margin: 0;
+  text-wrap: balance;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 38%) minmax(0, 58%);
+  grid-template-rows: auto auto;
+  grid-template-areas:
+    "top stage"
+    "bottom stage";
+  column-gap: 4%;
+  row-gap: 26px;
+  align-items: start;
+}
+.layout > * {
+  min-width: 0;
+}
+.introTop {
+  grid-area: top;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.introBottom {
+  grid-area: bottom;
+}
+.eyebrow {
+  margin: 0;
+}
+.eyebrow span {
+  color: var(--blue);
+}
+.lede {
+  color: var(--muted);
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.5;
+  max-width: 40ch;
+  margin: 0;
+}
+.govLink {
+  align-self: flex-start;
+  margin-top: 2px;
+}
+
+/* The faux permission stage */
+.stage {
+  grid-area: stage;
+  position: relative;
+  min-width: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 22px 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 18px 46px -26px #10173440;
+}
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.grid {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.grow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  align-items: center;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+}
+.grow:first-child {
+  border-top: 0;
+  padding-top: 2px;
+}
+.rolehead,
+.dcol {
+  font: 400 11px/1.2 var(--font-geist-mono), monospace;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.dcol {
+  text-align: center;
+}
+.rbtn {
+  justify-content: flex-start;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 520;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  min-height: 44px;
+  border-radius: 10px;
+  padding: 0 10px;
+  overflow-wrap: anywhere;
+}
+.rbtn[aria-pressed="true"] {
+  color: var(--blue);
+  background: var(--tint);
+}
+.grow[data-active="true"] {
+  background: color-mix(in srgb, var(--tint) 55%, transparent);
+  border-radius: 12px;
+}
+
+.cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 8px 8px;
+  border-radius: 10px;
+  background: var(--faint);
+  font-size: 13px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.cell svg {
+  flex-shrink: 0;
+}
+.cell[data-state="rw"] {
+  color: var(--blue);
+  background: var(--tint);
+}
+.cell[data-state="ro"] {
+  color: var(--muted);
+}
+.cell[data-state="no"] {
+  color: var(--muted);
+  background: transparent;
+  border: 1px dashed var(--line);
+}
+/* Emphasise what the selected role is blocked from */
+.grow[data-active="true"] .cell[data-state="no"] {
+  border-color: color-mix(in srgb, var(--orange) 60%, var(--line));
+  background: color-mix(in srgb, var(--orange) 9%, transparent);
+}
+.grow[data-active="true"] .cell[data-state="no"] svg {
+  color: var(--orange);
+}
+
+.legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--muted);
+}
+.lg {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.lg:nth-child(1) svg {
+  color: var(--blue);
+}
+.lg:nth-child(3) svg {
+  color: var(--orange);
+}
+
+/* Mobile redesign: role chips + per-role list (no squeezed grid) */
+.mview {
+  display: none;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  min-height: 44px;
+  padding: 0 15px;
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 520;
+  color: var(--ink);
+  background: var(--panel);
+}
+.chip[aria-pressed="true"] {
+  color: var(--blue);
+  border-color: var(--blue);
+  background: var(--tint);
+}
+.mlist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.mrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 0;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+.mrow:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.mname {
+  color: var(--ink);
+  font-weight: 500;
+}
+.mstate {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+}
+.mrow[data-state="rw"] .mstate {
+  color: var(--blue);
+}
+.mrow[data-state="no"] {
+  background: color-mix(in srgb, var(--orange) 7%, transparent);
+  border-radius: 10px;
+  padding-inline: 10px;
+}
+.mrow[data-state="no"] .mstate svg {
+  color: var(--orange);
+}
+
+.caption {
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.45;
+  margin: 0;
+  min-height: 2.9em;
+}
+.log {
+  font: 400 13px/1.5 var(--font-geist-mono), monospace;
+  color: var(--muted);
+  background: var(--faint);
+  border-radius: 10px;
+  padding: 11px 13px;
+  margin: 0;
+  min-height: 4.2em;
+}
+.swap {
+  display: block;
+  animation: fadeSwap 0.36s var(--ease);
+}
+@keyframes fadeSwap {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
+
+/* Preserved protection points */
+.points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 22px 24px;
+}
+.point {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  align-items: start;
+}
+.point svg {
+  color: var(--blue);
+  margin-top: 2px;
+}
+.point b {
+  font-weight: 560;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+}
+.point small {
+  grid-column: 2;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(5px) scale(0.96);
+  }
+}
+.stage[data-ready="true"] .cell {
+  animation: pop 0.42s var(--ease) both;
+  animation-delay: calc(var(--i) * 26ms);
+}
+
+@media (max-width: 1000px) {
+  .layout {
+    grid-template-columns: minmax(0, 42%) minmax(0, 54%);
+  }
+  .cell {
+    font-size: 12px;
+    gap: 5px;
+  }
+}
+@media (max-width: 760px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "top"
+      "stage"
+      "bottom";
+    row-gap: 24px;
+  }
+  .stage {
+    padding: 18px 16px 16px;
+  }
+  .points {
+    gap: 18px 20px;
+  }
+}
+@media (max-width: 640px) {
+  .grid,
+  .legend {
+    display: none;
+  }
+  .mview {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+}
+@media (max-width: 430px) {
+  .points {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .caption {
+    min-height: 3.6em;
+  }
+}
