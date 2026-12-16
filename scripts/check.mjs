@@ -49,7 +49,42 @@ try {
   await page.goto(url, { waitUntil: "networkidle" });
   const btn = (name) => page.getByRole("button", { name, exact: true });
   const click = async (name) => btn(name).first().click();
-  const drawer = page.getByRole("dialog");
+  const betaLink = page.locator("#product a.primary");
+  assert.equal(await betaLink.innerText(), "Join the beta waitlist");
+  assert.equal(await betaLink.getAttribute("href"), "https://nalarx.com/beta");
+  assert.equal(await page.getByRole("dialog").count(), 0);
+  const cases = page.locator("#use-cases");
+  assert.equal(
+    await cases.locator("button[data-case][aria-pressed]").count(),
+    3,
+  );
+  await cases.getByRole("button", { name: "Finance", exact: true }).click();
+  await cases.getByText("5 days overdue", { exact: true }).waitFor();
+  await cases.getByRole("button", { name: "Open draft in workspace" }).click();
+  await cases.getByText("Draft has not run").waitFor();
+  assert.equal(
+    await cases.locator("#case-review").getAttribute("aria-hidden"),
+    "false",
+  );
+  await cases.getByRole("link", { name: "See the pilot plan" }).click();
+  assert.equal(new URL(page.url()).hash, "#pilot");
+  await page
+    .locator("#pilot")
+    .getByRole("button", { name: "Connect systems" })
+    .click();
+  await page
+    .locator("#pilot-detail")
+    .getByText("Receivables ledger and invoices")
+    .waitFor();
+  await page.goto(url, { waitUntil: "networkidle" });
+  assert.equal(await page.locator("#pilot li").count(), 3);
+  assert.equal(await page.locator("details[data-explorer][open]").count(), 0);
+  const expand = async (id) => {
+    const disclosure = page.locator(`details[data-explorer]:has(#${id})`);
+    if ((await disclosure.getAttribute("open")) === null) {
+      await disclosure.locator(":scope > summary").click();
+    }
+  };
   await page.evaluate(() => document.fonts.ready);
   assert.equal(await page.locator("h1").count(), 1);
   assert.equal(await page.locator("canvas[data-active]").count(), 0);
@@ -123,6 +158,27 @@ try {
     console.log("checked", width);
   }
   await page.setViewportSize({ width: 1440, height: 900 });
+  await expand("ask");
+  const ask = page.locator("#ask");
+  await ask.scrollIntoViewIfNeeded();
+  assert.equal(await ask.locator("[role='group'] button").count(), 3);
+  await ask.getByText("July gross profit", { exact: true }).waitFor();
+  await ask.getByText("Rp1.84 billion", { exact: true }).first().waitFor();
+  const firstRow = ask.locator("li[data-row] button").first();
+  assert.ok(
+    (await firstRow.evaluate((el) => el.getBoundingClientRect().height)) >=
+      43.95,
+  );
+  await firstRow.click();
+  assert.equal(await firstRow.getAttribute("aria-expanded"), "true");
+  await ask.locator("#ask-record-0").waitFor();
+  await audit(page, "Ask");
+  await ask.locator("[data-chip] button").click();
+  await ask
+    .getByText("Which channel earned the most?", { exact: true })
+    .waitFor();
+  await ask.getByText("Gross profit by channel", { exact: true }).waitFor();
+  assert.equal(await ask.locator("[data-chip]").count(), 0);
   const features = [
     "Agents",
     "Chat",
@@ -133,6 +189,7 @@ try {
     "Brain",
   ];
   const feature = page.locator("#feature-example");
+  await expand("features");
   for (const title of features) {
     await page
       .locator("#features")
@@ -140,6 +197,17 @@ try {
       .click();
     assert.equal(await feature.getAttribute("data-mark"), title);
   }
+  await page
+    .locator("#features")
+    .getByRole("button", { name: "Nalar Documents", exact: true })
+    .click();
+  await feature.getByRole("button", { name: /Open page 4/ }).click();
+  await feature.getByText("within 30 days", { exact: true }).waitFor();
+  await page
+    .locator("#features")
+    .getByRole("button", { name: "Nalar WhatsApp", exact: true })
+    .click();
+  await feature.locator(".ss-phone").waitFor();
   await click("Product");
   await page.getByRole("link", { name: "Morning briefing" }).click();
   assert.equal(new URL(page.url()).hash, "#briefing");
@@ -147,7 +215,7 @@ try {
   const stage = page.locator("#stock-story .ss-stage");
   await page.locator('.ss-stage[data-mark="Workers"]').waitFor();
   assert.equal(await stage.getAttribute("data-mark"), "Workers");
-  await stage.getByText("Transfer draft").waitFor();
+  await stage.getByText("Transfer draft", { exact: true }).waitFor();
   await click("Brain");
   for (const name of ["workers", "vault", "brain"]) {
     await page.locator("#pl-" + name).click();
@@ -171,6 +239,7 @@ try {
   await click("Next step");
   await click("Hold");
   await page.getByText("On hold in preview").waitFor();
+  await expand("meet-agents");
   const roster = page.locator("#meet-agents button[aria-pressed]");
   assert.equal(await roster.count(), 12);
   for (const key of ["--light-ink", "--dark-ink"]) {
@@ -207,10 +276,10 @@ try {
     );
     await page.locator("#meet-agents summary").click();
     await page.locator("#worker-example details[open] p").waitFor();
-    await page.locator("#meet-agents button.textlink").click();
-    assert.equal(await drawer.locator("option:checked").innerText(), name);
-    if (name === "Accounting") await audit(page, "dialog");
-    await page.keyboard.press("Escape");
+    assert.equal(
+      await page.locator("#meet-agents a.textlink").getAttribute("href"),
+      "https://nalarx.com/beta",
+    );
   }
   for (const name of [
     "FMCG & distribution",
@@ -230,15 +299,25 @@ try {
   for (const item of await page.locator("#faq summary").all())
     await item.click();
   await page.setViewportSize({ width: 375, height: 812 });
+  await page
+    .locator("details[data-explorer]:has(#meet-agents) > summary")
+    .click();
   await click("Menu");
   await page.getByRole("link", { name: "Meet the agents" }).click();
   assert.equal(new URL(page.url()).hash, "#meet-agents");
+  assert.notEqual(
+    await page
+      .locator("details[data-explorer]:has(#meet-agents)")
+      .getAttribute("open"),
+    null,
+  );
   await click("Dark mode");
   await click("EN — Switch to Bahasa Indonesia");
   await page.reload({ waitUntil: "networkidle" });
   assert.equal(await page.locator("html").getAttribute("lang"), "id");
   assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
   await audit(page, "mobile ID dark");
+  await expand("features");
   for (const [i, title] of features.entries()) {
     await page.locator("#features select").selectOption(String(i));
     assert.equal(await feature.getAttribute("data-mark"), title);
@@ -278,7 +357,13 @@ try {
   await click("Setujui");
   await click("Pengadaan");
   await page.locator("#meet-agents canvas[data-active]").waitFor();
-  await page.locator('#worker-example .ss-stage[data-mark="result"]').waitFor();
+  await page
+    .getByRole("link", { name: "Lihat di workspace", exact: true })
+    .click();
+  assert.equal(new URL(page.url()).hash, "#worker-record");
+  await page
+    .locator('#worker-example .ss-stage[data-mark="result"]')
+    .waitFor({ timeout: 8000 });
   await page
     .locator("#worker-example")
     .getByText("Kamis", { exact: true })
